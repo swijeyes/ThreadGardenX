@@ -1,0 +1,113 @@
+name: linux-release
+
+# Builds the Linux AppImage and .deb from a release tag and attaches them to
+# that GitHub Release. Run it by hand (Actions > linux-release > Run workflow,
+# default tag v1.0), or it runs on its own when a release is published.
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag to build and upload to'
+        required: true
+        default: 'v1.0'
+  release:
+    types: [published]
+
+# Least privilege: read-only by default; only the upload job may write releases.
+permissions:
+  contents: read
+
+concurrency:
+  group: linux-release-${{ github.event.inputs.tag || github.event.release.tag_name }}
+  cancel-in-progress: true
+
+env:
+  # Passed through env (never inlined into scripts) so a tag name can't inject shell.
+  TAG: ${{ github.event.inputs.tag || github.event.release.tag_name }}
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04 # older glibc => wider AppImage/.deb compatibility
+    steps:
+      - name: Check the release exists
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json tagName,name --jq '"Building for release \(.name) (\(.tagName))"'
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: refs/tags/${{ env.TAG }}
+          persist-credentials: false
+
+      - name: Linux build prerequisites
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libgtk-3-dev librsvg2-dev libayatana-appindicator3-dev patchelf file
+
+      - name: Rust toolchain (pinned by rust-toolchain.toml)
+        run: rustup show active-toolchain || rustup toolchain install
+
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          workspaces: src-tauri
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Build AppImage and .deb
+        # tauri-release.mjs applies tauri.release.conf.json and strips build paths.
+        run: node scripts/tauri-release.mjs --bundles appimage,deb
+
+      - name: Collect with release file names
+        run: |
+          set -euo pipefail
+          product=$(node -p "require('./src-tauri/tauri.conf.json').productName")
+          version=$(node -p "require('./src-tauri/tauri.conf.json').version")
+          bundle=src-tauri/target/release/bundle
+          mkdir -p release
+          cp "$bundle/appimage/${product}_${version}_amd64.AppImage" "release/${product}-${version}-linux-x86_64.AppImage"
+          cp "$bundle/deb/${product}_${version}_amd64.deb"           "release/${product}-${version}-linux-amd64.deb"
+          chmod +x release/*.AppImage
+          dpkg-deb --info release/*.deb
+          ls -lh release
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release-linux
+          path: release/*
+          if-no-files-found: error
+
+  upload:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: release-linux
+          path: release
+
+      - name: Merge Linux entries into the release's SHA256SUMS.txt
+        run: |
+          set -euo pipefail
+          mkdir -p sums
+          # Keep the existing macOS/Windows checksums; replace any older Linux lines.
+          if gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern SHA256SUMS.txt --dir sums; then
+            grep -v -E -- '-linux-[^ ]+$' sums/SHA256SUMS.txt > sums/merged.txt || true
+          else
+            : > sums/merged.txt
+          fi
+          (cd release && sha256sum ThreadGardenX-*) >> sums/merged.txt
+          sort -k2 sums/merged.txt > release/SHA256SUMS.txt
+          cat release/SHA256SUMS.txt
+
+      - name: Upload to the release
+        run: gh release upload "$TAG" release/* --repo "$GITHUB_REPOSITORY" --clobber
