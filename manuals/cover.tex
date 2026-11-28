@@ -1,0 +1,63 @@
+% Cover: "Seed Packet" layout with the "Cottage Garden" flower wreath around the icon.
+% Drawn with TikZ from scratch; the only bitmap is the app icon (images/icon.png).
+\definecolor{cvKraft}{HTML}{EADBB8}\definecolor{cvCard}{HTML}{FFFBF0}\definecolor{cvTomato}{HTML}{D8432B}\definecolor{cvInk}{HTML}{3B2A1E}
+\definecolor{cvSkyTop}{HTML}{7FC4EC}\definecolor{cvSkyBot}{HTML}{DFF1FA}\definecolor{cvSoil}{HTML}{8A5A35}\definecolor{cvSoil2}{HTML}{6E4426}
+\definecolor{cvStem}{HTML}{3F8A3A}\definecolor{cvLeaf}{HTML}{5DA548}\definecolor{cvLeafLight}{HTML}{6FA35A}
+\definecolor{cvT1}{HTML}{E8475F}\definecolor{cvT2}{HTML}{F6B637}\definecolor{cvT3}{HTML}{9B5DE5}\definecolor{cvT4}{HTML}{F27BB4}\definecolor{cvT5}{HTML}{FF8A3D}
+\definecolor{cvRose}{HTML}{E8657E}\definecolor{cvCoral}{HTML}{F49A6C}\definecolor{cvButter}{HTML}{F7D154}\definecolor{cvLav}{HTML}{A98BDB}\definecolor{cvSky}{HTML}{6FB7E0}
+% \cvFlower{x}{y}{size}{petal}{centre}{petals-1}
+\newcommand{\cvFlower}[6]{\begin{scope}[shift={(#1,#2)}]
+  \foreach \a in {0,...,#6}{\fill[#4,rotate={\a*360/(#6+1)}] (0,#3*0.55) ellipse ({#3*0.30} and {#3*0.55});}
+  \fill[#5] (0,0) circle ({#3*0.30});\end{scope}}
+% \cvLeaf{x}{y}{angle}{length}{colour}
+\newcommand{\cvLeaf}[5]{\begin{scope}[shift={(#1,#2)},rotate=#3]
+  \fill[#5] (0,0) .. controls (#4*0.35,#4*0.32) and (#4*0.75,#4*0.22) .. (#4,0) .. controls (#4*0.75,-#4*0.22) and (#4*0.35,-#4*0.32) .. (0,0);
+  \draw[white,opacity=0.35,line width=0.4pt] (#4*0.08,0) -- (#4*0.85,0);\end{scope}}
+% \cvTulip{x}{y}{size}{colour}
+\newcommand{\cvTulip}[4]{\begin{scope}[shift={(#1,#2)}]
+  \draw[cvStem,line width=1.6pt] (0,0) -- (0,-#3*2.2);
+  \fill[#4] (-#3*0.5,#3*0.15) .. controls (-#3*0.55,#3*0.9) and (-#3*0.25,#3*1.05) .. (-#3*0.18,#3*0.7)
+    -- (0,#3*1.05) -- (#3*0.18,#3*0.7) .. controls (#3*0.25,#3*1.05) and (#3*0.55,#3*0.9) .. (#3*0.5,#3*0.15)
+    .. controls (#3*0.35,-#3*0.25) and (-#3*0.35,-#3*0.25) .. cycle;\end{scope}}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay,shift={(current page.south west)}]
+\fill[cvKraft] (0,0) rectangle (21,29.7);
+\fill[cvCard,rounded corners=10pt] (1.6,1.6) rectangle (19.4,28.1);
+\draw[cvTomato,line width=2.2pt,rounded corners=8pt] (2.0,2.0) rectangle (19.0,27.7);
+\draw[cvTomato,line width=0.6pt,rounded corners=6pt] (2.3,2.3) rectangle (18.7,27.4);
+% banner
+\fill[cvTomato] (2.0,23.6) rectangle (19.0,27.7);
+\node[cvCard] at (10.5,25.9) {\fontsize{50}{54}\selectfont\AlegreyaSansBlack ThreadGardenX};
+\node[cvCard] at (10.5,24.35) {\fontsize{14}{16}\selectfont\AlegreyaSansMedium U\,S\,E\,R\enspace M\,A\,N\,U\,A\,L\enspace\textbullet\enspace V\,E\,R\,S\,I\,O\,N\enspace 1.0};
+% illustration panel: a sunny bed of tulips
+\begin{scope}
+\clip[rounded corners=6pt] (3.0,9.8) rectangle (18.0,22.8);
+\shade[top color=cvSkyTop,bottom color=cvSkyBot] (3,9.8) rectangle (18,22.8);
+\fill[cvT2!70!yellow] (15.6,20.3) circle (1.5);
+\foreach \a in {0,30,...,330}{\draw[cvT2,line width=2pt] ({15.6+1.8*cos(\a)},{20.3+1.8*sin(\a)}) -- ({15.6+2.3*cos(\a)},{20.3+2.3*sin(\a)});}
+\fill[white,opacity=0.9] (5.6,20.2) ellipse (1.3 and 0.55);\fill[white,opacity=0.9] (6.6,20.5) ellipse (1.0 and 0.6);
+\fill[cvSoil] (3,9.8) rectangle (18,12.2);
+\foreach \y in {10.4,11.2}{\draw[cvSoil2,line width=1pt] (3,\y) -- (18,\y);}
+% threads between the flowers
+\draw[cvT1,line width=1.1pt,dash pattern=on 4pt off 2.5pt] (4.2,16.1) .. controls (6,18.6) and (8,18.4) .. (9.0,17.5);
+\draw[cvT3,line width=1.1pt,dash pattern=on 4pt off 2.5pt] (9.0,17.5) .. controls (11,19.4) and (12.5,18.6) .. (13.8,16.0);
+\foreach \x/\h/\c in {4.2/15.6/cvT1,5.8/16.6/cvT3,7.4/15.4/cvT2,9.0/17.0/cvT4,10.6/15.8/cvT1,12.2/16.8/cvT5,13.8/15.5/cvT3,15.4/16.5/cvT4,17.0/15.6/cvT2}{
+  \cvLeaf{\x}{12.3}{70}{2.2}{cvLeaf}\cvLeaf{\x}{12.3}{110}{1.9}{cvStem}\cvTulip{\x}{\h}{0.75}{\c}}
+\draw[cvStem,line width=1.2pt] (3,12.2) -- (18,12.2);
+\end{scope}
+\draw[cvInk,line width=1pt,rounded corners=6pt] (3.0,9.8) rectangle (18.0,22.8);
+% the icon in a flower wreath
+\def\wx{15.2}\def\wy{6.0}\def\wr{2.25}
+\fill[white] (\wx,\wy) circle (\wr);
+\draw[cvStem,line width=0.8pt] (\wx,\wy) circle (\wr);
+\foreach \a in {0,30,...,330}{\cvLeaf{{\wx+(\wr+0.08)*cos(\a)}}{{\wy+(\wr+0.08)*sin(\a)}}{\a+100}{0.75}{cvLeafLight}}
+\foreach \a/\c in {15/cvRose,75/cvButter,135/cvLav,195/cvCoral,255/cvSky,315/cvRose}{\cvFlower{{\wx+(\wr+0.1)*cos(\a)}}{{\wy+(\wr+0.1)*sin(\a)}}{0.5}{\c}{cvButter!60!orange}{5}}
+\node at (\wx,\wy) {\includegraphics[width=3.5cm]{icon}};
+% packet copy
+\node[cvInk,anchor=west,align=left,text width=9.2cm] at (3.0,6.0) {\fontsize{14}{21}\selectfont\AlegreyaSans
+  {\bfseries GROWS:} gardens of pages, joined by threads\\
+  {\bfseries SOW:} any time \quad {\bfseries BLOOMS:} in Play mode\\
+  {\bfseries CONTAINS:} pages, threads, clipart \& sound\\
+  {\itshape No network needed. Thrives offline.}};
+\end{tikzpicture}
+\null

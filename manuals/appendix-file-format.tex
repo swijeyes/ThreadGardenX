@@ -1,0 +1,225 @@
+% Appendix A: the .threadgardenx file format (version 2).
+% Every rule here mirrors the validators in src-tauri/src/model.rs and
+% src/shared/schema.ts; the example in A.12 is the tested fixture
+% fixtures/valid/appendix-example.threadgardenx.
+\section{The .threadgardenx file format}\label{app:format}
+
+This appendix describes how \appname{} stores a garden on disk, for anyone who
+wants to generate, inspect or convert garden files with other tools. It
+describes \textbf{format version~2}, which \appname{} 1.0 writes.
+
+\subsection{Two kinds of file}\label{fmt:kinds}
+A garden is always a single file ending in \texttt{.threadgardenx}. It comes in one
+of two forms, and \appname{} tells them apart by the first bytes of the file:
+
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+\textbf{Form} & \textbf{When it is used and what it contains} \\
+\midrule
+Plain garden & A garden without video or audio. The whole file is one JSON
+  object (UTF-8), described in \ref{fmt:garden}--\ref{fmt:images}. Limit: 50\,MB. \\
+Packaged garden & A garden with video or audio. The file is a ZIP archive (it
+  starts with the bytes \texttt{PK\textbackslash x03\textbackslash x04}) holding the same JSON
+  plus the media files; see \ref{fmt:media}. Limit: 2\,GB. \\
+\bottomrule
+\end{tabularx}
+
+\appname{} chooses the form when it saves: as soon as any page uses video or audio
+the garden is packaged, and it goes back to a plain file when the last media
+element is removed.
+
+\subsection{The garden object}\label{fmt:garden}
+The top-level JSON value is an object with exactly these keys. Unknown keys are
+rejected everywhere in the file, not ignored.
+
+\begin{tabularx}{\linewidth}{@{}l l X@{}}
+\toprule
+\textbf{Key} & \textbf{Type} & \textbf{Meaning and rules} \\
+\midrule
+\texttt{schemaVersion} & number & Format version: \texttt{2}. Version~\texttt{1} is also read (\ref{fmt:v1}). \\
+\texttt{id} & id & Identifier of the garden (\ref{fmt:values}). \\
+\texttt{name} & text & The garden name: 1--200 characters, not only spaces. \\
+\texttt{createdAt}, \texttt{updatedAt} & text & Timestamps, at most 40 characters. \appname{} writes ISO~8601 UTC, e.g. \texttt{2026-11-28T09:00:00Z}. \\
+\texttt{pages} & array & The pages in order (\ref{fmt:pages}): 1--500 pages. The first page is where Play mode starts by default. \\
+\texttt{variables} & object & Variable name $\to$ starting value (\ref{fmt:values}). At most 200. \\
+\texttt{assets} & object & Image id $\to$ embedded image (\ref{fmt:images}). At most 500. \\
+\texttt{media} & object & Optional. Media id $\to$ video/audio description (\ref{fmt:media}). At most 64. Omitted when empty. \\
+\bottomrule
+\end{tabularx}
+
+\subsection{Pages}\label{fmt:pages}
+\begin{tabularx}{\linewidth}{@{}l l X@{}}
+\toprule
+\textbf{Key} & \textbf{Type} & \textbf{Meaning and rules} \\
+\midrule
+\texttt{id} & id & Unique among the garden's pages. \\
+\texttt{name} & text & 1--200 characters, not only spaces. \\
+\texttt{background} & object & \texttt{\{\}} or any of: \texttt{color} (a colour, \ref{fmt:style}) and \texttt{assetId} (an image id from \texttt{assets}). \\
+\texttt{elements} & array & The elements on the page (\ref{fmt:elements}), at most 200, each with a unique \texttt{id} on that page. \\
+\texttt{onOpen} & array & Optional. Actions run when the page opens in Play mode (\ref{fmt:actions}). \\
+\texttt{mapPos} & object & Optional. \texttt{\{"x": \ldots, "y": \ldots\}}: where the page sits in the Garden Map; each between $-100\,000$ and $100\,000$. \\
+\bottomrule
+\end{tabularx}
+
+\subsection{Elements}\label{fmt:elements}
+Every element has these keys; \texttt{props} depends on \texttt{type}.
+
+\begin{tabularx}{\linewidth}{@{}l l X@{}}
+\toprule
+\textbf{Key} & \textbf{Type} & \textbf{Meaning and rules} \\
+\midrule
+\texttt{id} & id & Unique on its page. \\
+\texttt{type} & text & \texttt{text}, \texttt{button}, \texttt{image}, \texttt{field}, \texttt{list}, \texttt{hotspot}, \texttt{video} or \texttt{audio}. \\
+\texttt{x}, \texttt{y} & number & Position of the top-left corner on the 640\,$\times$\,420 page, from $-2000$ to $4000$. \\
+\texttt{w}, \texttt{h} & number & Width and height, 1--4000. \\
+\texttt{z} & integer & Stacking order, 0--100\,000; higher is in front. \\
+\texttt{visible} & boolean & Whether the element is shown when its page opens. \\
+\texttt{props} & object & Type-specific settings (below). \\
+\texttt{events} & object & \texttt{\{\}} or \texttt{onClick} and/or \texttt{onChange}, each an action list (\ref{fmt:actions}). Fields and lists use \texttt{onChange}; the other types use \texttt{onClick}. \\
+\bottomrule
+\end{tabularx}
+
+\smallskip
+\begin{tabularx}{\linewidth}{@{}l X@{}}
+\toprule
+\textbf{Type} & \textbf{\texttt{props} keys} \\
+\midrule
+\texttt{text} & \texttt{text} (up to 20\,000 characters; \texttt{\{\{name\}\}} shows a variable in Play mode), \texttt{align} (\texttt{left} \textbar{} \texttt{center} \textbar{} \texttt{right}), \texttt{bold} (boolean), \texttt{style} \\
+\texttt{button} & \texttt{label} (up to 200), \texttt{variant} (\texttt{primary} \textbar{} \texttt{secondary} \textbar{} \texttt{plain}), \texttt{style} \\
+\texttt{image} & \texttt{assetId} (optional image id), \texttt{alt} (up to 500), \texttt{fit} (\texttt{contain} \textbar{} \texttt{cover} \textbar{} \texttt{fill}) \\
+\texttt{field} & \texttt{placeholder} (up to 200), \texttt{value} (up to 20\,000), \texttt{multiline} (boolean), \texttt{variable} (optional variable name), \texttt{style} \\
+\texttt{list} & \texttt{items} (up to 200 texts of up to 500 characters), \texttt{variable} (optional), \texttt{style} \\
+\texttt{hotspot} & \texttt{label} (up to 200; read by screen readers), \texttt{showOutline} (boolean) \\
+\texttt{video}, \texttt{audio} & \texttt{mediaId} (optional media id), \texttt{controls}, \texttt{loop}, \texttt{autoplay}, \texttt{muted} (all boolean) \\
+\bottomrule
+\end{tabularx}
+
+\subsection{Style and colours}\label{fmt:style}
+\texttt{style} is an object with \texttt{fontSize} (whole number, 8--96) and the optional
+\texttt{textColor} and \texttt{fill}. A colour is either a theme colour name, which
+follows the user's theme (\texttt{bg}, \texttt{panel}, \texttt{surface}, \texttt{border},
+\texttt{text}, \texttt{muted}, \texttt{accent}, \texttt{select}), or a fixed colour written
+\texttt{\#RRGGBB}. Nothing else is accepted, so a file can never inject other styling.
+
+\subsection{Actions and threads}\label{fmt:actions}
+An action list is an array of at most 50 actions. Each action is an object whose
+\texttt{type} selects one of the six actions:
+
+\begin{tabularx}{\linewidth}{@{}l X@{}}
+\toprule
+\textbf{\texttt{type}} & \textbf{Other keys} \\
+\midrule
+\texttt{goToPage} & \texttt{target}: a page id, or \texttt{"next"}, \texttt{"prev"} or \texttt{"back"}; \texttt{transition}: \texttt{none} \textbar{} \texttt{fade} \textbar{} \texttt{slideLeft} \textbar{} \texttt{slideRight}. Each \texttt{goToPage} with a fixed target is a \emph{thread} in the Garden Map. \\
+\texttt{showHide} & \texttt{elementId}; \texttt{mode}: \texttt{show} \textbar{} \texttt{hide} \textbar{} \texttt{toggle}. \\
+\texttt{setValue} & \texttt{targetKind}: \texttt{variable} \textbar{} \texttt{element}; \texttt{target}: a variable name or element id; \texttt{expr}: an expression of up to 500 characters (Section~\ref{sec:expr}). \\
+\texttt{openUrl} & \texttt{url}: an \texttt{http://} or \texttt{https://} address of up to 2048 characters, without a user name or password, or empty. \\
+\texttt{media} & \texttt{elementId} of a video or audio element; \texttt{mode}: \texttt{play} \textbar{} \texttt{pause} \textbar{} \texttt{toggle} \textbar{} \texttt{stop}. \\
+\texttt{runIf} & \texttt{expr}; \texttt{then}: an action list; \texttt{else}: an optional action list. \texttt{runIf} can be nested at most 8 levels deep. \\
+\bottomrule
+\end{tabularx}
+
+Targets that don't exist are allowed in the file (for example after a page was
+removed by another tool); in Play mode such an action simply does nothing.
+
+\subsection{Values, variables and ids}\label{fmt:values}
+\begin{itemize}
+  \item \textbf{Values} (variables' starting values) are a finite number, a text of up to
+    10\,000 characters, or \texttt{true}/\texttt{false}. \texttt{null}, arrays and objects are
+    not allowed.
+  \item \textbf{Variable names} start with a letter or \texttt{\_}, continue with letters,
+    digits or \texttt{\_}, and are at most 64 characters. The words \texttt{true},
+    \texttt{false}, \texttt{and}, \texttt{or}, \texttt{not} and \texttt{null} are reserved.
+  \item \textbf{Ids} (of the garden, pages, elements, images and media) are 1--64 characters
+    from \texttt{A--Z a--z 0--9 \_ -}.
+  \item The keys \texttt{\_\_proto\_\_}, \texttt{constructor} and \texttt{prototype} are rejected
+    anywhere in the file, as names, ids or keys.
+\end{itemize}
+
+\subsection{Images}\label{fmt:images}
+Each entry in \texttt{assets} is \texttt{\{"mime": \ldots, "bytesBase64": \ldots\}}:
+\begin{itemize}
+  \item \texttt{mime} is \texttt{image/png}, \texttt{image/jpeg}, \texttt{image/webp} or
+    \texttt{image/gif}. SVG and other formats are not allowed.
+  \item \texttt{bytesBase64} is the image file in standard Base64 (with padding), at most
+    5\,MB once decoded.
+  \item The decoded bytes must really be that format (checked by their signature), at most
+    8192 pixels on each side and 40 megapixels in total.
+\end{itemize}
+
+\subsection{Video and audio}\label{fmt:media}
+Each entry in \texttt{media} describes one media file; the file itself is not in the JSON:
+
+\begin{tabularx}{\linewidth}{@{}l X@{}}
+\toprule
+\textbf{Key} & \textbf{Meaning and rules} \\
+\midrule
+\texttt{mime} & \texttt{video/mp4}, \texttt{video/quicktime}, \texttt{video/webm}, \texttt{video/ogg}, \texttt{audio/mpeg}, \texttt{audio/mp4}, \texttt{audio/aac}, \texttt{audio/wav}, \texttt{audio/webm} or \texttt{audio/ogg}. \\
+\texttt{kind} & \texttt{video} or \texttt{audio}; must match the start of \texttt{mime}. \\
+\texttt{name} & The original file name, for display: 1--200 characters. \\
+\texttt{size} & Size of the media file in bytes: at most 512\,MB; all media together at most 2\,GB. \\
+\bottomrule
+\end{tabularx}
+
+A \emph{packaged} garden is a ZIP archive with these entries:
+\begin{description}[leftmargin=1.2em,style=nextline]
+  \item[\texttt{garden.json}] The garden object (\ref{fmt:garden}), at most 50\,MB, usually compressed
+    (Deflate).
+  \item[\texttt{media/}\textit{id}] One entry per key of \texttt{media}, named after the media
+    id, holding the original file, usually stored without compression. Its size must equal
+    the declared \texttt{size}, and its first bytes must match the declared \texttt{mime}.
+\end{description}
+Other entries are ignored and never unpacked. Encrypted entries are not allowed, and a
+package may have at most 80 entries. Elements refer to media by id
+(\texttt{props.mediaId}); a media entry no element uses is dropped the next time the
+garden is saved.
+
+\subsection{Version 1}\label{fmt:v1}
+Gardens saved by early builds of \appname{} use format version~1, which is the same
+as version~2 except for older names for the list of pages and for the page-jump
+action. \appname{} reads version~1 files and writes them back as version~2 the next
+time they are saved. A file that mixes the two spellings is rejected.
+
+\subsection{Limits and checks}\label{fmt:limits}
+\appname{} checks every file completely before opening it: the size limits above
+are checked before reading, deeply nested JSON is refused, and a file that breaks
+any rule in this appendix is not opened at all. The message names the first
+problem and where it is, for example \texttt{pages[2].elements[0]: invalid color}.
+Limits are summarised in Section~\ref{sec:limits}.
+
+\subsection{Example}\label{fmt:example}
+A complete two-page garden with one thread (the button on \emph{Home} goes to
+\emph{The End}) and a visit counter:
+
+\begin{lstlisting}
+{
+  "schemaVersion": 2,
+  "id": "hello-garden",
+  "name": "Hello Garden",
+  "createdAt": "2026-11-28T09:00:00Z",
+  "updatedAt": "2026-11-28T09:00:00Z",
+  "pages": [
+    { "id": "home", "name": "Home", "background": {},
+      "elements": [
+        { "id": "go", "type": "button",
+          "x": 40, "y": 40, "w": 140, "h": 44, "z": 1, "visible": true,
+          "props": { "label": "Next", "variant": "primary",
+                     "style": { "fontSize": 16 } },
+          "events": { "onClick": [
+            { "type": "setValue", "targetKind": "variable",
+              "target": "visits", "expr": "visits + 1" },
+            { "type": "goToPage", "target": "end", "transition": "fade" } ] } }
+      ] },
+    { "id": "end", "name": "The End", "background": { "color": "panel" },
+      "elements": [
+        { "id": "msg", "type": "text",
+          "x": 40, "y": 40, "w": 400, "h": 40, "z": 1, "visible": true,
+          "props": { "text": "Visits: {{visits}}", "align": "left",
+                     "bold": true,
+                     "style": { "fontSize": 24, "textColor": "#2E5B3A" } },
+          "events": {} }
+      ] }
+  ],
+  "variables": { "visits": 0 },
+  "assets": {}
+}
+\end{lstlisting}

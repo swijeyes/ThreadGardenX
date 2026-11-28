@@ -1,0 +1,630 @@
+{
+  "schemaVersion": 2,
+  "id": "sample-counter-tour",
+  "name": "Counter Tour",
+  "createdAt": "2026-11-27T00:00:00Z",
+  "updatedAt": "2026-11-27T00:00:00Z",
+  "variables": {
+    "count": 0
+  },
+  "assets": {},
+  "pages": [
+    {
+      "id": "one",
+      "name": "Page One",
+      "background": {},
+      "elements": [
+        {
+          "id": "one-title",
+          "type": "text",
+          "x": 32,
+          "y": 28,
+          "w": 576,
+          "h": 44,
+          "z": 1,
+          "visible": true,
+          "props": {
+            "text": "Page One",
+            "align": "left",
+            "bold": true,
+            "style": {
+              "fontSize": 28
+            }
+          },
+          "events": {}
+        },
+        {
+          "id": "one-count",
+          "type": "text",
+          "x": 32,
+          "y": 84,
+          "w": 576,
+          "h": 32,
+          "z": 1,
+          "visible": true,
+          "props": {
+            "text": "Count is {{count}}",
+            "align": "left",
+            "bold": false,
+            "style": {
+              "fontSize": 18
+            }
+          },
+          "events": {}
+        },
+        {
+          "id": "one-prev",
+          "type": "button",
+          "x": 32,
+          "y": 350,
+          "w": 140,
+          "h": 44,
+          "z": 1,
+          "visible": true,
+          "props": {
+            "label": "← Previous",
+            "variant": "secondary",
+            "style": {
+              "fontSize": 16
+            }
+          },
+          "events": {
+            "onClick": [
+              {
+                "type": "goToPage",
+                "target": "prev",
+                "transition": "slideRight"
+              }
+            ]
+          }
+        },
+        {
+          "id": "one-next",
+          "type": "button",
+          "x": 468,
+          "y": 350,
+          "w": 140,
+          "h": 44,
+          "z": 1,
+          "visible": true,
+          "props": {
+            "label": "Next →",
+            "variant": "primary",
+            "style": {
+              "fontSize": 16
+            }
+          },
+          "events": {
+            "onClick": [
+              {
+                "type": "goToPage",
+                "target": "next",
+                "transition": "slideLeft"
+              }
+            ]
+          }
+        },
+        {
+          "id": "inc",
+          "type": "button",
+          "x": 32,
+          "y": 140,
+          "w": 160,
+          "h": 48,
+          "z": 1,
+          "visible": true,
+          "props": {
+            "label": "Add one",
+            "variant": "primary",
+            "style": {
+              "fontSize": 16
+            }
+          },
+          "events": {
+            "onClick": [
+              {
+                "type": "setValue",
+                "targetKind": "variable",
+                "target": "count",
+                "expr": "count + 1"
+              }
+            ]
+          }
+        },
+        {
+          "id": "reset",
+          "type": "button",
+          "x": 210,
+          "y": 140,
+          "w": 160,
+          "h": 48,
+          "z": 1,
+          "visible": true,
+          "props": {
+            "label": "Reset",
+            "variant": "secondary",
+            "style": {
+              "fontSize": 16
+            }
+          },
+          "events": {
+            "onClick": [
+              {
+                "type": "setValue",
+                "targetKind": "variable",
+                "target": "count",
+                "expr": "0"
+              }
+            ]
+          }
+        }
+      ],
+      "mapPos": {
+        "x": 40,
+        "y": 40
+      }
+    },
+    {
+      "id": "two",
+      "name": "Page Two",
+      "background": {},
+      "elements": [
+        {
+          "id": "two-title",
+          "type": "text",
+          "x": 32,
+          "y": 28,
+          "w": 576,
+          "h": 44,
+          "z": 1,
+          "visible": true,
+          "props": {
+            "text": "Page Two",
+            "align": "left",
+            "bold": true,
+            "style": {
+              "fontSize": 28
+            }
+          },
+          "events": {}
+        },
+        {
+          "id": "two-count",
+          "type": "text",
+          "x": 32,
+          "y": 84,
+          "w": 576,
+          "h": 32,
+          "z": 1,
+          "visible": true,
+          "props": {
+            "text": "Count is {{count}}",
+            "align": "left",
+            "bold": false,
+            "style": {
+              "fontSize": 18
+            }
+          },
+          "events": {}
+        },
+        {
+          "id": "two-prev",
+          "type": "button",
+          "x": 32,
+          "y": 350,
+          "w": 140,
+          "h": 44,
+          "z": 1,
+          "visible": true,
+          "props": {
+            "label": "← Previous",
+            "variant": "secondary",
+            "style": {
+              "fontSize": 16
+            }
+          },
+          "events": {
+            "onClick": [
+              {
+                "type": "goToPage",
+                "target": "prev",
+                "transition": "slideRight"
+              }
+            ]
+          }
+        },
+        {
+          "id": "two-next",
+          "type": "button",
+          "x": 468,
+          "y": 350,
+          "w": 140,
+          "h": 44,
+          "z": 1,
+          "visible": true,
+          "props": {
+            "label": "Next →",
+            "variant": "primary",
+            "style": {
+              "fontSize": 16
+            }
+          },
+          "events": {
+            "onClick": [
+              {
+                "type": "goToPage",
+                "target": "next",
+                "transition": "slideLeft"
+              }
+            ]
+          }
+        },
+        {
+          "id": "peek",
+          "type": "button",
+          "x": 32,
+          "y": 140,
+          "w": 200,
+          "h": 48,
+          "z": 1,
+          "visible": true,
+          "props": {
+            "label": "Show the secret",
+            "variant": "primary",
+            "style": {
+              "fontSize": 16
+            }
+          },
+          "events": {
+            "onClick": [
+              {
+                "type": "showHide",
+                "elementId": "secret",
+                "mode": "toggle"
+              }
+            ]
+          }
+        },
+        {
+          "id": "secret",
+          "type": "text",
+          "x": 32,
+          "y": 200,
+          "w": 400,
+          "h": 60,
+          "z": 1,
+          "visible": false,
+          "props": {
+            "text": "The secret is: pages remember nothing; variables do.",
+            "align": "left",
+            "bold": false,
+            "style": {
+              "fontSize": 18,
+              "fill": "panel"
+            }
+          },
+          "events": {}
+        }
+      ],
+      "mapPos": {
+        "x": 280,
+        "y": 40
+      }
+    },
+    {
+      "id": "three",
+      "name": "Page Three",
+      "background": {},
+      "elements": [
+        {
+          "id": "three-title",
+          "type": "text",
+          "x": 32,
+          "y": 28,
+          "w": 576,
+          "h": 44,
+          "z": 1,
+          "visible": true,
+          "props": {
+            "text": "Page Three",
+            "align": "left",
+            "bold": true,
+            "style": {
+              "fontSize": 28
+            }
+          },
+          "events": {}
+        },
+        {
+          "id": "three-count",
+          "type": "text",
+          "x": 32,
+          "y": 84,
+          "w": 576,
+          "h": 32,
+          "z": 1,
+          "visible": true,
+          "props": {
+            "text": "Count is {{count}}",
+            "align": "left",
+            "bold": false,
+            "style": {
+              "fontSize": 18
+            }
+          },
+          "events": {}
+        },
+        {
+          "id": "three-prev",
+          "type": "button",
+          "x": 32,
+          "y": 350,
+          "w": 140,
+          "h": 44,
+          "z": 1,
+          "visible": true,
+          "props": {
+            "label": "← Previous",
+            "variant": "secondary",
+            "style": {
+              "fontSize": 16
+            }
+          },
+          "events": {
+            "onClick": [
+              {
+                "type": "goToPage",
+                "target": "prev",
+                "transition": "slideRight"
+              }
+            ]
+          }
+        },
+        {
+          "id": "three-next",
+          "type": "button",
+          "x": 468,
+          "y": 350,
+          "w": 140,
+          "h": 44,
+          "z": 1,
+          "visible": true,
+          "props": {
+            "label": "Next →",
+            "variant": "primary",
+            "style": {
+              "fontSize": 16
+            }
+          },
+          "events": {
+            "onClick": [
+              {
+                "type": "goToPage",
+                "target": "next",
+                "transition": "slideLeft"
+              }
+            ]
+          }
+        },
+        {
+          "id": "note",
+          "type": "text",
+          "x": 32,
+          "y": 140,
+          "w": 576,
+          "h": 60,
+          "z": 1,
+          "visible": true,
+          "props": {
+            "text": "Opening this page adds 10 to the counter (an \"on open\" action).",
+            "align": "left",
+            "bold": false,
+            "style": {
+              "fontSize": 16
+            }
+          },
+          "events": {}
+        }
+      ],
+      "mapPos": {
+        "x": 280,
+        "y": 220
+      },
+      "onOpen": [
+        {
+          "type": "setValue",
+          "targetKind": "variable",
+          "target": "count",
+          "expr": "count + 10"
+        }
+      ]
+    },
+    {
+      "id": "four",
+      "name": "Page Four",
+      "background": {},
+      "elements": [
+        {
+          "id": "four-title",
+          "type": "text",
+          "x": 32,
+          "y": 28,
+          "w": 576,
+          "h": 44,
+          "z": 1,
+          "visible": true,
+          "props": {
+            "text": "Page Four",
+            "align": "left",
+            "bold": true,
+            "style": {
+              "fontSize": 28
+            }
+          },
+          "events": {}
+        },
+        {
+          "id": "four-count",
+          "type": "text",
+          "x": 32,
+          "y": 84,
+          "w": 576,
+          "h": 32,
+          "z": 1,
+          "visible": true,
+          "props": {
+            "text": "Count is {{count}}",
+            "align": "left",
+            "bold": false,
+            "style": {
+              "fontSize": 18
+            }
+          },
+          "events": {}
+        },
+        {
+          "id": "four-prev",
+          "type": "button",
+          "x": 32,
+          "y": 350,
+          "w": 140,
+          "h": 44,
+          "z": 1,
+          "visible": true,
+          "props": {
+            "label": "← Previous",
+            "variant": "secondary",
+            "style": {
+              "fontSize": 16
+            }
+          },
+          "events": {
+            "onClick": [
+              {
+                "type": "goToPage",
+                "target": "prev",
+                "transition": "slideRight"
+              }
+            ]
+          }
+        },
+        {
+          "id": "four-next",
+          "type": "button",
+          "x": 468,
+          "y": 350,
+          "w": 140,
+          "h": 44,
+          "z": 1,
+          "visible": true,
+          "props": {
+            "label": "Next →",
+            "variant": "primary",
+            "style": {
+              "fontSize": 16
+            }
+          },
+          "events": {
+            "onClick": [
+              {
+                "type": "goToPage",
+                "target": "next",
+                "transition": "slideLeft"
+              }
+            ]
+          }
+        },
+        {
+          "id": "check",
+          "type": "button",
+          "x": 32,
+          "y": 140,
+          "w": 240,
+          "h": 48,
+          "z": 1,
+          "visible": true,
+          "props": {
+            "label": "Is the count big?",
+            "variant": "primary",
+            "style": {
+              "fontSize": 16
+            }
+          },
+          "events": {
+            "onClick": [
+              {
+                "type": "runIf",
+                "expr": "count >= 10",
+                "then": [
+                  {
+                    "type": "setValue",
+                    "targetKind": "element",
+                    "target": "verdict",
+                    "expr": "\"Yes, \" + count + \" is big!\""
+                  }
+                ],
+                "else": [
+                  {
+                    "type": "setValue",
+                    "targetKind": "element",
+                    "target": "verdict",
+                    "expr": "concat(\"Not yet: \", count, \" < 10\")"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "verdict",
+          "type": "text",
+          "x": 32,
+          "y": 200,
+          "w": 576,
+          "h": 40,
+          "z": 1,
+          "visible": true,
+          "props": {
+            "text": "",
+            "align": "left",
+            "bold": true,
+            "style": {
+              "fontSize": 18
+            }
+          },
+          "events": {}
+        },
+        {
+          "id": "home",
+          "type": "button",
+          "x": 300,
+          "y": 140,
+          "w": 180,
+          "h": 48,
+          "z": 1,
+          "visible": true,
+          "props": {
+            "label": "Back to Page One",
+            "variant": "secondary",
+            "style": {
+              "fontSize": 16
+            }
+          },
+          "events": {
+            "onClick": [
+              {
+                "type": "goToPage",
+                "target": "one",
+                "transition": "fade"
+              }
+            ]
+          }
+        }
+      ],
+      "mapPos": {
+        "x": 40,
+        "y": 220
+      }
+    }
+  ]
+}

@@ -1,0 +1,408 @@
+{
+  "schemaVersion": 2,
+  "id": "sample-tiny-quiz",
+  "name": "Tiny Quiz",
+  "createdAt": "2026-11-27T00:00:00Z",
+  "updatedAt": "2026-11-27T00:00:00Z",
+  "variables": {
+    "score": 0,
+    "a1": "",
+    "a2": ""
+  },
+  "assets": {},
+  "pages": [
+    {
+      "id": "q-start",
+      "name": "Start",
+      "background": {
+        "color": "panel"
+      },
+      "elements": [
+        {
+          "id": "qs-title",
+          "type": "text",
+          "x": 32,
+          "y": 40,
+          "w": 576,
+          "h": 50,
+          "z": 1,
+          "visible": true,
+          "props": {
+            "text": "Tiny Quiz",
+            "align": "center",
+            "bold": true,
+            "style": {
+              "fontSize": 34
+            }
+          },
+          "events": {}
+        },
+        {
+          "id": "qs-sub",
+          "type": "text",
+          "x": 32,
+          "y": 100,
+          "w": 576,
+          "h": 30,
+          "z": 1,
+          "visible": true,
+          "props": {
+            "text": "Two questions. No pressure.",
+            "align": "center",
+            "bold": false,
+            "style": {
+              "fontSize": 16,
+              "textColor": "muted"
+            }
+          },
+          "events": {}
+        },
+        {
+          "id": "qs-go",
+          "type": "button",
+          "x": 245,
+          "y": 180,
+          "w": 150,
+          "h": 48,
+          "z": 1,
+          "visible": true,
+          "props": {
+            "label": "Start",
+            "variant": "primary",
+            "style": {
+              "fontSize": 16
+            }
+          },
+          "events": {
+            "onClick": [
+              {
+                "type": "setValue",
+                "targetKind": "variable",
+                "target": "score",
+                "expr": "0"
+              },
+              {
+                "type": "goToPage",
+                "target": "q1",
+                "transition": "slideLeft"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q1",
+      "name": "Question 1",
+      "background": {},
+      "elements": [
+        {
+          "id": "q1-q",
+          "type": "text",
+          "x": 32,
+          "y": 32,
+          "w": 576,
+          "h": 40,
+          "z": 1,
+          "visible": true,
+          "props": {
+            "text": "Which planet is known as the Red Planet?",
+            "align": "left",
+            "bold": true,
+            "style": {
+              "fontSize": 20
+            }
+          },
+          "events": {}
+        },
+        {
+          "id": "q1-list",
+          "type": "list",
+          "x": 32,
+          "y": 90,
+          "w": 260,
+          "h": 140,
+          "z": 1,
+          "visible": true,
+          "props": {
+            "items": [
+              "Venus",
+              "Mars",
+              "Jupiter"
+            ],
+            "variable": "a1",
+            "style": {
+              "fontSize": 16
+            }
+          },
+          "events": {
+            "onChange": [
+              {
+                "type": "runIf",
+                "expr": "a1 == \"Mars\"",
+                "then": [
+                  {
+                    "type": "setValue",
+                    "targetKind": "variable",
+                    "target": "score",
+                    "expr": "score + 1"
+                  },
+                  {
+                    "type": "setValue",
+                    "targetKind": "element",
+                    "target": "q1-fb",
+                    "expr": "\"Correct!\""
+                  }
+                ],
+                "else": [
+                  {
+                    "type": "setValue",
+                    "targetKind": "element",
+                    "target": "q1-fb",
+                    "expr": "\"Not quite — it is Mars.\""
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "q1-fb",
+          "type": "text",
+          "x": 320,
+          "y": 90,
+          "w": 288,
+          "h": 40,
+          "z": 1,
+          "visible": true,
+          "props": {
+            "text": "",
+            "align": "left",
+            "bold": true,
+            "style": {
+              "fontSize": 18
+            }
+          },
+          "events": {}
+        },
+        {
+          "id": "q1-next",
+          "type": "button",
+          "x": 468,
+          "y": 350,
+          "w": 140,
+          "h": 44,
+          "z": 1,
+          "visible": true,
+          "props": {
+            "label": "Next →",
+            "variant": "primary",
+            "style": {
+              "fontSize": 16
+            }
+          },
+          "events": {
+            "onClick": [
+              {
+                "type": "goToPage",
+                "target": "q2",
+                "transition": "slideLeft"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "name": "Question 2",
+      "background": {},
+      "elements": [
+        {
+          "id": "q2-q",
+          "type": "text",
+          "x": 32,
+          "y": 32,
+          "w": 576,
+          "h": 40,
+          "z": 1,
+          "visible": true,
+          "props": {
+            "text": "What is 6 × 7?",
+            "align": "left",
+            "bold": true,
+            "style": {
+              "fontSize": 20
+            }
+          },
+          "events": {}
+        },
+        {
+          "id": "q2-field",
+          "type": "field",
+          "x": 32,
+          "y": 90,
+          "w": 160,
+          "h": 44,
+          "z": 1,
+          "visible": true,
+          "props": {
+            "placeholder": "Answer",
+            "value": "",
+            "multiline": false,
+            "variable": "a2",
+            "style": {
+              "fontSize": 18
+            }
+          },
+          "events": {}
+        },
+        {
+          "id": "q2-check",
+          "type": "button",
+          "x": 210,
+          "y": 90,
+          "w": 120,
+          "h": 44,
+          "z": 1,
+          "visible": true,
+          "props": {
+            "label": "Check",
+            "variant": "primary",
+            "style": {
+              "fontSize": 16
+            }
+          },
+          "events": {
+            "onClick": [
+              {
+                "type": "runIf",
+                "expr": "a2 == \"42\"",
+                "then": [
+                  {
+                    "type": "setValue",
+                    "targetKind": "variable",
+                    "target": "score",
+                    "expr": "score + 1"
+                  },
+                  {
+                    "type": "goToPage",
+                    "target": "q-end",
+                    "transition": "fade"
+                  }
+                ],
+                "else": [
+                  {
+                    "type": "setValue",
+                    "targetKind": "element",
+                    "target": "q2-fb",
+                    "expr": "\"Try again\""
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "q2-fb",
+          "type": "text",
+          "x": 350,
+          "y": 96,
+          "w": 258,
+          "h": 40,
+          "z": 1,
+          "visible": true,
+          "props": {
+            "text": "",
+            "align": "left",
+            "bold": true,
+            "style": {
+              "fontSize": 18
+            }
+          },
+          "events": {}
+        },
+        {
+          "id": "q2-skip",
+          "type": "button",
+          "x": 468,
+          "y": 350,
+          "w": 140,
+          "h": 44,
+          "z": 1,
+          "visible": true,
+          "props": {
+            "label": "Skip →",
+            "variant": "secondary",
+            "style": {
+              "fontSize": 16
+            }
+          },
+          "events": {
+            "onClick": [
+              {
+                "type": "goToPage",
+                "target": "q-end",
+                "transition": "fade"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "q-end",
+      "name": "Score",
+      "background": {
+        "color": "panel"
+      },
+      "elements": [
+        {
+          "id": "qe-score",
+          "type": "text",
+          "x": 32,
+          "y": 120,
+          "w": 576,
+          "h": 60,
+          "z": 1,
+          "visible": true,
+          "props": {
+            "text": "You scored {{score}} out of 2",
+            "align": "center",
+            "bold": true,
+            "style": {
+              "fontSize": 28
+            }
+          },
+          "events": {}
+        },
+        {
+          "id": "qe-again",
+          "type": "button",
+          "x": 245,
+          "y": 220,
+          "w": 150,
+          "h": 48,
+          "z": 1,
+          "visible": true,
+          "props": {
+            "label": "Play again",
+            "variant": "primary",
+            "style": {
+              "fontSize": 16
+            }
+          },
+          "events": {
+            "onClick": [
+              {
+                "type": "goToPage",
+                "target": "q-start",
+                "transition": "slideRight"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

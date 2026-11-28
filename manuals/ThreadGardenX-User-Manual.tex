@@ -1,0 +1,684 @@
+% ThreadGardenX User Manual
+% Build: latexmk -pdf ThreadGardenX-User-Manual.tex   (or run pdflatex twice)
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=2.3cm,headheight=14pt]{geometry}
+\usepackage{graphicx}
+\usepackage[table]{xcolor}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{listings}
+\usepackage{tikz}
+\usetikzlibrary{calc}
+% Alegreya Sans is used on the cover only; keep Latin Modern Sans for the body.
+\usepackage{AlegreyaSans}
+\renewcommand{\sfdefault}{lmss}
+\usepackage{float}
+\usepackage[most]{tcolorbox}
+\usepackage[hidelinks]{hyperref}
+
+\graphicspath{{images/}}
+
+% ---- colours (Light theme palette) ---------------------------------------
+\definecolor{tgxaccent}{HTML}{2F5BEA}
+\definecolor{tgxbg}{HTML}{F4F1EA}
+\definecolor{tgxpanel}{HTML}{FBF9F4}
+\definecolor{tgxborder}{HTML}{CFC8B8}
+\definecolor{tgxtext}{HTML}{1F1D1A}
+\definecolor{tgxmuted}{HTML}{5E584D}
+\definecolor{tgxwarn}{HTML}{B42318}
+
+\hypersetup{colorlinks=true,linkcolor=tgxaccent,urlcolor=tgxaccent,
+  pdftitle={ThreadGardenX User Manual},pdfauthor={ThreadGardenX contributors}}
+
+\titleformat{\section}{\Large\bfseries\color{tgxtext}}{\thesection}{0.6em}{}[\vspace{-0.4em}{\color{tgxborder}\rule{\linewidth}{0.6pt}}]
+\titleformat{\subsection}{\large\bfseries\color{tgxtext}}{\thesubsection}{0.6em}{}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6em}
+\setlist{itemsep=0.15em,topsep=0.3em}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{tgxmuted}ThreadGardenX User Manual}
+\fancyhead[R]{\small\color{tgxmuted}Version 1.0}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% ---- helpers -------------------------------------------------------------
+\newcommand{\key}[1]{\tikz[baseline=(k.base)]\node[draw=tgxborder,fill=tgxpanel,rounded corners=2pt,inner sep=2pt,font=\small\ttfamily](k){#1};}
+\newcommand{\menu}[1]{\textsf{\textbf{#1}}}
+\newcommand{\ui}[1]{\textsf{#1}}
+\newcommand{\appname}{ThreadGardenX}
+
+\newtcolorbox{tip}{colback=tgxpanel,colframe=tgxaccent,boxrule=0.6pt,arc=2pt,
+  left=6pt,right=6pt,top=4pt,bottom=4pt,fonttitle=\bfseries,title=Tip}
+\newtcolorbox{note}{colback=tgxpanel,colframe=tgxwarn,boxrule=0.6pt,arc=2pt,
+  left=6pt,right=6pt,top=4pt,bottom=4pt,fonttitle=\bfseries,title=Note}
+
+\newcommand{\screenshot}[3][0.95]{%
+  \begin{figure}[H]\centering
+  \includegraphics[width=#1\linewidth]{#2}
+  \caption{#3}\end{figure}}
+
+\lstset{basicstyle=\ttfamily\small,backgroundcolor=\color{tgxpanel},
+  frame=single,rulecolor=\color{tgxborder},xleftmargin=4pt,xrightmargin=4pt,
+  columns=fullflexible,keepspaces=true}
+
+\begin{document}
+
+% ==========================================================================
+\begin{titlepage}
+  \input{cover}
+\end{titlepage}
+
+\tableofcontents
+\clearpage
+
+% ==========================================================================
+\section{Introduction}
+
+\appname{} is a visual tool for building interactive documents out of pages joined by
+threads, with no programming required. You build \emph{gardens} made of
+\emph{pages}. Each page holds \emph{elements}: text, buttons, images, input
+fields, lists and invisible link hotspots. Elements can take the reader to
+other pages, show or hide things, remember values in variables and make simple
+decisions. When you are done, you \emph{play} the garden and use it the way a
+reader would.
+
+Typical uses: recipe collections, interactive guides, quizzes, prototypes of
+app screens, choose-your-own-adventure stories and small reference tools.
+
+\subsection*{Key ideas}
+\begin{description}[style=nextline,leftmargin=1.2em]
+  \item[Garden] A document, saved as one \texttt{.threadgardenx} file.
+  \item[Page] One screen of a garden (640\,$\times$\,420 units; it scales to fit the window).
+  \item[Element] Something placed on a page: text, button, image, input field, list or link hotspot.
+  \item[Thread] A connection from one page to another. A thread is made by a \ui{Go to page}
+    action, for example on a button; the \ui{Garden Map} draws every thread as an arrow.
+  \item[Action] Something that happens when an element is clicked or changed, or when a page opens.
+  \item[Variable] A named value the garden remembers while it plays, such as a score.
+\end{description}
+
+\subsection*{Privacy}
+\appname{} never connects to the internet. It has no accounts, cloud sync or
+telemetry. The only time it involves the web is when a garden asks to open a link,
+and then it always asks you first (Section~\ref{sec:links}).
+
+% ==========================================================================
+\section{Installing}
+
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+\textbf{System} & \textbf{File and requirements} \\
+\midrule
+macOS 12 or later & \texttt{ThreadGardenX-1.0.0-mac-arm64.dmg} (Apple Silicon) or
+  \texttt{\ldots-mac-x64.dmg} (Intel). Open the DMG and drag \appname{} to
+  \ui{Applications}. \\
+Windows 10 (1809+) / 11 & \texttt{ThreadGardenX-1.0.0-win-x64-portable.exe}. A single
+  file with no installer: put it anywhere and run it. Needs Microsoft WebView2, which
+  is built into Windows~11 and normally present on Windows~10. \\
+Linux (x86\_64) & \texttt{ThreadGardenX-1.0.0-linux-x86\_64.AppImage}. Make it
+  executable (\texttt{chmod +x}) and run it. Needs WebKitGTK~4.1; some
+  distributions also need FUSE (\texttt{libfuse2}). \\
+\bottomrule
+\end{tabularx}
+
+\subsection{First launch of an unsigned app}
+The 1.0 builds are not code-signed, so your system will warn you the first time.
+\begin{itemize}
+  \item \textbf{macOS:} right-click (or Control-click) the app, choose \menu{Open}, then
+    \menu{Open} again. On recent macOS versions you may instead need \ui{System Settings
+    > Privacy \& Security > Open Anyway}.
+  \item \textbf{Windows:} on the ``Windows protected your PC'' screen, click
+    \menu{More info}, then \menu{Run anyway}.
+  \item \textbf{Linux:} no prompt; just make the AppImage executable.
+\end{itemize}
+
+\begin{tip}
+To check that a download is genuine, compare its SHA-256 checksum with
+\texttt{SHA256SUMS.txt} from the same release:
+\texttt{shasum -a 256 -c SHA256SUMS.txt} (macOS) or
+\texttt{sha256sum -c SHA256SUMS.txt} (Linux).
+\end{tip}
+
+% ==========================================================================
+\section{A tour of the window}
+
+\screenshot{classic-selected}{The Classic layout: tools on the left, the page in the
+middle, the inspector on the right and page navigation along the bottom.}
+
+At the top of the window you will find:
+\begin{itemize}
+  \item the \textbf{garden name} and, below it, the file name. ``edited'' appears
+    when there are unsaved changes, and the window title shows a dot (\textbullet).
+  \item the \textbf{layout switch} (\ui{Classic} / \ui{Garden Map}),
+  \item \ui{Settings}, and
+  \item \ui{\textbf{Play}}, which plays your garden.
+\end{itemize}
+
+\subsection{Classic layout}
+Choose \menu{View > Layout > Classic} or press \key{Cmd/Ctrl+1}.
+\begin{description}[leftmargin=1.2em]
+  \item[Tools] (left) Click a tool to add that element to the current page, or drag
+    the tool onto the page to place it where you drop it.
+  \item[Page] (centre) The page you are editing.
+  \item[Inspector] (right) Settings for the selected element. With nothing selected, it
+    shows the settings for the page and the garden.
+  \item[Page strip] (bottom) Previous/next page buttons, a menu to jump to any page, the
+    page count, and \ui{New page}, \ui{Duplicate} and \ui{Delete page}.
+\end{description}
+
+\subsection{Garden Map layout}
+Choose \menu{View > Layout > Garden Map} or press \key{Cmd/Ctrl+2}.
+
+\screenshot{cardmap}{The Garden Map layout: page list, editor with tools and inspector,
+and a map of the threads between pages.}
+
+\begin{description}[leftmargin=1.2em]
+  \item[Page list] (left) A thumbnail of every page. Click one to edit it. The
+    current page shows buttons to move it up or down, duplicate it or delete it.
+  \item[Editor] (centre) The same page editor as in Classic, with the tools along the top
+    and the inspector below.
+  \item[Map] (right) Each page is a box and each thread (a ``Go to page'' action) is an arrow.
+    \begin{itemize}
+      \item Drag a box to arrange the map. Positions are saved with the garden.
+      \item Click a box to edit that page.
+      \item Click a thread to jump to the element that creates it.
+      \item With the keyboard: \key{Tab} to a box, then use the arrow keys to move it
+        (hold \key{Shift} for bigger steps). Press \key{Enter} to open it.
+    \end{itemize}
+\end{description}
+
+\appname{} remembers the last layout you used.
+
+% ==========================================================================
+\section{Working with gardens}
+
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+\textbf{Command} & \textbf{What it does} \\
+\midrule
+\menu{File > New Garden} \key{Cmd/Ctrl+N} & Starts a new, one-page garden. \\
+\menu{File > Open\ldots} \key{Cmd/Ctrl+O} & Opens a \texttt{.threadgardenx} file. \\
+\menu{File > Open Recent\ldots} \key{Shift+Cmd/Ctrl+O} & Lists the last ten gardens you opened or saved. \\
+\menu{File > Save} \key{Cmd/Ctrl+S} & Saves to the current file. For a new garden, it asks where to save. \\
+\menu{File > Save As\ldots} \key{Shift+Cmd/Ctrl+S} & Saves a copy under a new name and continues with the copy. \\
+\bottomrule
+\end{tabularx}
+
+You can also double-click a \texttt{.threadgardenx} file in Finder, Explorer or your
+file manager. If \appname{} is already running, the file opens in the existing window.
+
+\subsection{Unsaved changes}
+If you start a new garden, open another one, close the window or quit while you have
+unsaved changes, \appname{} asks whether to \menu{Discard} them. Choose \menu{Cancel}
+to go back and save first.
+
+\subsection{Crash recovery}
+While a garden has unsaved changes, \appname{} keeps a recovery copy and updates it
+every 30 seconds. If the app closes unexpectedly, the next launch offers to
+\menu{Recover} your work. Recovered work opens as a new, unsaved garden, so save it
+under a name of your choice.
+
+\subsection{Garden name and file name}
+The \emph{garden name} is set in the inspector (Section~\ref{sec:cardstack}) and is
+shown in the top bar and in Play mode. The \emph{file name} is chosen when you save.
+The two can differ.
+
+\begin{note}
+Garden files are checked carefully when they are opened. A file that is damaged,
+too large (over 50\,MB) or contains anything unexpected is refused with a short
+message, and your current garden is left untouched.
+\end{note}
+
+% ==========================================================================
+\section{Pages}
+
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+\textbf{Command} & \textbf{Shortcut} \\
+\midrule
+\menu{Garden > New Page} (inserted after the current page) & \key{Shift+Cmd/Ctrl+N} \\
+\menu{Garden > Duplicate Page} & \key{Shift+Cmd/Ctrl+D} \\
+\menu{Garden > Delete Page} & --- \\
+\menu{Garden > First / Previous / Next / Last Page} &
+  \key{Cmd/Ctrl+Home} \key{Cmd/Ctrl+\textleftarrow} \key{Cmd/Ctrl+\textrightarrow} \key{Cmd/Ctrl+End} \\
+\bottomrule
+\end{tabularx}
+
+A garden always has at least one page. When you delete a page, any ``Go to page''
+actions that pointed at it are removed. A garden can have up to 500 pages.
+
+% ==========================================================================
+\section{Elements}
+
+\subsection{The six element types}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+\textbf{Element} & \textbf{Use it for} \\
+\midrule
+Text & Headings, paragraphs and labels. Plain text with alignment, bold, size and colours. \\
+Button & Something to click. Three looks: \ui{Primary} (filled), \ui{Secondary} (outlined) and \ui{Plain} (link style). \\
+Image & A picture (PNG, JPEG, WebP or GIF). \\
+Input field & Lets the reader type, on one line or several. \\
+List & A list of choices. The reader picks one. \\
+Link hotspot & An invisible clickable area, for example over part of an image. You can optionally show its outline in Play mode. \\
+\bottomrule
+\end{tabularx}
+
+\subsection{Adding, selecting and arranging}
+\begin{itemize}
+  \item \textbf{Add:} click a tool, or drag it onto the page.
+  \item \textbf{Select:} click an element. It gets a coloured outline and eight
+    resize handles. Click an empty part of the page, or press \key{Esc}, to deselect.
+    \key{Tab} / \key{Shift+Tab} move the selection between elements.
+  \item \textbf{Move:} drag the element, or use the arrow keys (\key{Shift} moves
+    10 units at a time).
+  \item \textbf{Resize:} drag a handle, or hold \key{Alt/Option} and use the arrow keys.
+  \item \textbf{Exact position:} type \ui{X}, \ui{Y}, \ui{Width} and \ui{Height}
+    in the inspector's \ui{Layout} section.
+  \item \textbf{Stacking order:} \ui{To front}, \ui{Forward}, \ui{Backward} and
+    \ui{To back} in the inspector.
+  \item \textbf{Edit text in place:} double-click a text or button element, or select
+    it and press \key{Enter}. For text, press \key{Cmd/Ctrl+Enter} to finish (plain
+    \key{Enter} adds a new line); for a button label, press \key{Enter}. \key{Esc}
+    cancels.
+  \item \textbf{Delete:} press \key{Delete} or \key{Backspace}, use \ui{Delete} in the
+    inspector, or choose \menu{Edit > Delete Element}.
+  \item \textbf{Duplicate:} \key{Cmd/Ctrl+D}.
+  \item \textbf{Copy, cut, paste:} \key{Cmd/Ctrl+C}, \key{Cmd/Ctrl+X} and
+    \key{Cmd/Ctrl+V}. This also works between gardens, and images come along.
+\end{itemize}
+
+\subsection{Hidden elements}
+Untick \ui{Visible when page opens} to start an element hidden. Hidden elements
+appear faded with a dashed outline in the editor. Show them in Play mode with a
+\ui{Show / hide element} action. This is the trick behind the ``Show method'' button
+in the Lemon Tart sample.
+
+\subsection{Images}
+\begin{itemize}
+  \item Drop an image file onto the page, or select an image element and click
+    \ui{Choose image\ldots}. To replace or remove it, use the buttons in the inspector.
+  \item PNG, JPEG, WebP and GIF are accepted. Images are stored inside the garden file,
+    so the garden stays a single file you can share. Large pictures are scaled down to at
+    most 2048 pixels on their longest side and may not exceed 5\,MB each. Hidden
+    metadata (such as camera location) is removed. Animated GIFs become still images.
+  \item \ui{Fit} controls how the picture fills its box: \ui{Contain} shows it all,
+    \ui{Cover} fills the box and crops, and \ui{Stretch} distorts it to fit.
+  \item Add \ui{Alt text} that describes the image for people using screen readers.
+\end{itemize}
+
+\subsection{Clipart}
+\appname{} comes with 25 pieces of retro, 1990s-style clipart: a beige computer, a
+floppy disk, a rotary telephone, a ``NEW!'' burst, an ``Under construction'' sign and
+more. Click \ui{Clipart\ldots} at the bottom of the tools, choose a size, then click a
+picture to place it in the middle of the page.
+
+\screenshot{clipart}{The clipart picker.}
+
+\begin{itemize}
+  \item \textbf{Sizes:} \ui{64\,px}, \ui{128\,px} (the default) or \ui{180\,px}. The
+    picker remembers your last choice until you quit. Every size is drawn at twice its
+    resolution, so it stays sharp on high-resolution screens.
+  \item Clipart becomes an ordinary image element: move it, resize it, give it
+    \ui{On click} actions or change its alt text like any other image.
+  \item The pictures are stored inside your garden file, so gardens that use clipart
+    open the same way on any computer. Using the same picture at the same size several
+    times stores it only once.
+  \item The clipart was drawn especially for \appname{}. You may use it freely in the
+    gardens you make.
+\end{itemize}
+
+\subsection{Video and audio}
+Add a video or a sound with \ui{Video / audio\ldots} in the tools or
+\menu{Garden > Add Video or Audio\ldots} (\key{Shift+Cmd/Ctrl+M}), or drop a media
+file onto the page.
+
+\screenshot{media}{A video selected, with its options in the inspector.}
+
+\begin{itemize}
+  \item \textbf{Formats:} QuickTime (\texttt{.mov}), MP4 and M4A, MP3, AAC, WAV, WebM and
+    Ogg. \appname{} checks what a file really contains, not just its name.
+  \item \textbf{Sizes:} up to 512\,MB per file (200\,MB when dropped onto a page), 64 media
+    files and 2\,GB per garden.
+  \item \textbf{Options} in the inspector: \ui{Show player controls}, \ui{Play when the page
+    opens}, \ui{Loop} and, for video, \ui{Muted}. \ui{Replace file\ldots} swaps the media and
+    keeps the element's position and settings.
+  \item An audio element without controls is invisible in Play mode. Start it from a button
+    with the \ui{Play / pause media} action (Section~\ref{sec:actions}).
+  \item Some formats don't play everywhere: WebM and Ogg may not play on macOS 12--13, and on
+    Linux playback depends on the system's media codecs. When a file can't be played, the
+    element says so instead of staying blank.
+\end{itemize}
+
+\screenshot{media-play}{Play mode: the video starts by itself; the sound has its own player.}
+
+\begin{note}
+A garden that contains video or audio is saved as a \emph{packaged} garden: one file
+with the same \texttt{.threadgardenx} name that holds the media inside it. Gardens
+without media stay ordinary files. \appname{} chooses automatically, and media you
+removed from every page are left out when you save.
+\end{note}
+
+\subsection{Style}
+Text, buttons, input fields and lists have a \ui{Style} section with
+\ui{Font size} (8--96), \ui{Text color} and \ui{Fill}. A colour can be
+\ui{Default}, one of the theme colours (which change with the theme, see
+Section~\ref{sec:themes}) or \ui{Custom\ldots} (a fixed colour).
+
+\begin{tip}
+Prefer theme colours. A garden built with them looks right in all four themes.
+\end{tip}
+
+\subsection{Page and garden settings}\label{sec:cardstack}
+With no element selected, the inspector shows:
+\begin{itemize}
+  \item \textbf{Page:} name, background colour, background image and the
+    \ui{When page opens} actions.
+  \item \textbf{Garden:} the garden name and its variables (Section~\ref{sec:vars}).
+\end{itemize}
+
+% ==========================================================================
+\section{Actions}\label{sec:actions}
+
+Actions make a garden interactive. Every action list has an \ui{+ Add action\ldots}
+menu. Each action has buttons to move it up or down (\textuparrow{} \textdownarrow)
+and to remove it (\texttimes). Actions run from top to bottom.
+
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+\textbf{Where} & \textbf{When the actions run} \\
+\midrule
+\ui{On click} & Button, text, image or link hotspot is clicked. \\
+\ui{On change} & Input field is edited (when you press \key{Enter} or leave it), or a list item is picked. \\
+\ui{When page opens} & The page is shown in Play mode (page settings). \\
+\bottomrule
+\end{tabularx}
+
+\subsection{The six actions}
+\begin{description}[style=nextline,leftmargin=1.2em]
+  \item[Go to page] Goes to \ui{Next page}, \ui{Previous page} (both wrap around),
+    \ui{Back} (the page you were on before) or a specific page. Choose a
+    \ui{Transition}: \ui{None}, \ui{Fade}, \ui{Slide left} or \ui{Slide right}.
+    If your computer is set to reduce motion, transitions are skipped.
+    Every \ui{Go to page} action creates a \emph{thread} from its page to the target
+    page (\ui{Back} has no fixed target, so it doesn't draw one).
+  \item[Show / hide element] Shows, hides or toggles an element on the current page.
+  \item[Set value] Sets a \ui{Variable}, or the text of an element (\ui{Element text}),
+    to the result of an expression (Section~\ref{sec:expr}). For example, set the
+    variable \texttt{count} to \texttt{count + 1}.
+  \item[Play / pause media] Plays, pauses, toggles or stops (back to the start) a video
+    or audio element on the current page.
+  \item[Open web link] Opens an \texttt{http://} or \texttt{https://} address in your
+    web browser, always after asking you (Section~\ref{sec:links}).
+  \item[If \ldots{} then \ldots{} else] Checks an expression and runs the \ui{Then}
+    actions if it is true, otherwise the \ui{Else} actions. These can be nested up to
+    8 levels.
+\end{description}
+
+\screenshot[0.8]{actions}{The Counter Tour sample: the ``Add one'' button sets the
+variable \texttt{count} to \texttt{count + 1}.}
+
+% ==========================================================================
+\section{Variables and expressions}\label{sec:vars}
+
+\subsection{Variables}
+Add variables under \ui{Garden > Variables} in the inspector (select nothing first).
+Type a name and click \ui{Add}. Names use letters, digits and \texttt{\_} and cannot
+start with a digit. The value you give is the \emph{starting} value each time the
+garden plays. It can be a number, text, \texttt{true} or \texttt{false}.
+
+\begin{itemize}
+  \item \textbf{Show a variable} in any text element or button label by writing its
+    name in double braces: \texttt{Score: \{\{score\}\}}. The braces are replaced in
+    Play mode.
+  \item \textbf{Fill a variable from the reader:} in an input field or list, set
+    \ui{Store value in variable}. Whatever the reader types or picks is stored there (as
+    text), and a field shows the variable's current value.
+\end{itemize}
+
+\subsection{Expressions}\label{sec:expr}
+\ui{Set value} and \ui{If} use small formulas called expressions. If you make a
+mistake, the editor shows it under the box as you type.
+
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+\textbf{You can use} & \textbf{Examples} \\
+\midrule
+Numbers, text in quotes, true/false & \texttt{42}, \texttt{3.5}, \texttt{"hello"}, \texttt{'hi'}, \texttt{true} \\
+Variables & \texttt{score}, \texttt{name} \\
+Arithmetic & \texttt{+ - * / \%} and parentheses: \texttt{(a + b) * 2} \\
+Comparison & \texttt{== != < > <= >=} \\
+Logic & \texttt{and}, \texttt{or}, \texttt{not} \\
+Functions & \texttt{concat(a, b, \ldots)}, \texttt{length(x)}, \texttt{number(x)} \\
+\bottomrule
+\end{tabularx}
+
+Rules worth knowing:
+\begin{itemize}
+  \item \texttt{+} adds numbers. If either side is text, it joins them:
+    \texttt{"Score: " + score}.
+  \item \texttt{==} compares type and value. Typed input is \emph{text}, so compare it
+    with text (\texttt{answer == "42"}) or convert it with \texttt{number(answer) == 42}.
+  \item \texttt{number(x)} fails if \texttt{x} is not a number (for example an
+    empty field). Guard it with an \ui{If}, or compare as text.
+  \item For \texttt{and}, \texttt{or} and \texttt{not}, the values \texttt{false},
+    \texttt{0} and \texttt{""} count as false.
+  \item Inside text use \texttt{\textbackslash n} for a new line and \texttt{\textbackslash"}
+    for a quote.
+\end{itemize}
+
+\begin{lstlisting}
+count + 1
+concat("Hello, ", name, "!")
+length(password) >= 8 and agreed
+score >= 2 or not timed
+\end{lstlisting}
+
+\begin{note}
+Expressions are deliberately limited so that a garden can never harm your computer or
+hang the app. An expression can be at most 500 characters and 20 levels of
+parentheses deep. A single click can run at most 1{,}000 actions and change pages 20
+times. If a script goes wrong, Play mode shows a ``Script error'' message, stops that
+click's actions and keeps any changes already made.
+\end{note}
+
+% ==========================================================================
+\section{Playing a garden}
+
+Click \ui{\textbf{Play}}, press \key{Cmd/Ctrl+R}, or choose \menu{View > Play Garden}.
+The garden starts on the page you are editing, with every variable at its starting
+value and every element at its starting visibility.
+
+\screenshot{run}{Play mode. The variable \texttt{servings} fills in ``Serves 8''.}
+
+\begin{itemize}
+  \item Click buttons, hotspots and list items; type in fields.
+  \item \ui{\textleftarrow{} Back} in the top bar returns to the previous page.
+    \key{Cmd/Ctrl+\textleftarrow} and \key{Cmd/Ctrl+\textrightarrow} go to the previous
+    and next page.
+  \item Press \key{Esc} or click \ui{Stop} to return to editing. Nothing that happens
+    in Play mode changes your garden.
+\end{itemize}
+
+\subsection{Web links}\label{sec:links}
+When a garden opens a web link, \appname{} shows a system dialog with the complete
+address. The link opens in your browser only if you click \menu{Open}. Only
+\texttt{http} and \texttt{https} links are allowed. A garden can request only one link
+per click, so it cannot bury you in dialogs.
+
+% ==========================================================================
+\section{Settings and themes}\label{sec:themes}
+
+Open \menu{ThreadGardenX > Settings\ldots} (macOS) or \menu{View > Settings\ldots}
+(Windows, Linux), press \key{Cmd/Ctrl+,}, or click \ui{Settings} in the top bar.
+
+\screenshot[0.85]{settings}{Settings: theme, button style, control size and default layout.}
+
+\begin{itemize}
+  \item \textbf{Theme:} \ui{Light}, \ui{Dracula}, \ui{Dracula Midnight} or
+    \ui{Dracula Dusk}. The change is immediate. On first launch, \appname{} picks Light
+    or Dracula to match your system's light or dark setting.
+  \item \textbf{Button style:} how the app's own buttons look. \ui{Native} (the
+    default) uses rounded rectangles with a soft shade, like most Mac apps.
+    \ui{Glossy gel} uses shiny, pill-shaped buttons with a retro gloss; the main
+    button in dialogs glows gently. \ui{Frosted glass} uses translucent, blurred
+    capsules. Buttons you place on pages are not affected; they keep the look you
+    chose in the inspector.
+  \item \textbf{Control size:} the height of buttons and fields. \ui{Compact}
+    (28\,px, the default) matches most Mac apps, \ui{Roomy} (34\,px) adds a little
+    space, and \ui{Touch} (44\,px) is easiest to tap on a touch screen or click
+    precisely.
+  \item \textbf{Default layout:} \ui{Classic} or \ui{Garden Map}.
+\end{itemize}
+Every change applies immediately, in every theme, and is remembered between
+launches. \appname{} also remembers the size and position of its window; if the
+saved position is no longer on a connected display, the window opens centred.
+
+% ==========================================================================
+\section{Walk-through: build a two-page garden}
+
+\begin{enumerate}
+  \item \menu{File > New Garden}. Select nothing and rename the garden in the inspector
+    to ``My First Garden''.
+  \item Click the \ui{Text} tool. Double-click the new text, type \emph{Welcome!} and
+    press \key{Cmd/Ctrl+Enter}. Set \ui{Font size} to 32.
+  \item Click the \ui{Button} tool. Double-click it, type \emph{Next} and press
+    \key{Enter}.
+  \item \menu{Garden > New Page}. Add a text element saying \emph{You made it.}
+  \item Go back to page 1 (\key{Cmd/Ctrl+\textleftarrow}) and select the \emph{Next}
+    button. Under \ui{On click}, choose \ui{+ Add action\ldots > Go to page}, pick
+    \ui{2.\ Page 2} and set \ui{Transition} to \ui{Slide left}.
+  \item On page 2, add a button labelled \emph{Back} with \ui{Go to page > Back}.
+  \item Switch to \ui{Garden Map} to see the thread between the two pages.
+  \item Press \key{Cmd/Ctrl+R} and click through. Press \key{Esc} when done.
+  \item \menu{File > Save}.
+\end{enumerate}
+
+\subsection*{Add a counter}
+\begin{enumerate}
+  \item Select nothing. Under \ui{Variables}, add \texttt{clicks}.
+  \item Add a text element containing \texttt{Clicked \{\{clicks\}\} times}.
+  \item Add a button with \ui{Set value}: variable \texttt{clicks}, expression
+    \texttt{clicks + 1}.
+  \item Play the garden and click the button.
+\end{enumerate}
+
+% ==========================================================================
+\section{Sample gardens}
+\begin{description}[style=nextline,leftmargin=1.2em]
+  \item[Recipe Box] (\texttt{recipe-box.threadgardenx}) Three pages: a menu, the Lemon
+    Tart recipe (images, a servings field bound to a variable, a show/hide method) and
+    an About page with a web-link hotspot.
+  \item[Counter Tour] (\texttt{counter-tour.threadgardenx}) Four pages joined by threads, with a
+    counter, show/hide, a page that changes the counter when it opens, and an
+    \ui{If\ldots then\ldots else} check.
+  \item[Tiny Quiz] (\texttt{tiny-quiz.threadgardenx}) Two questions, using a list and
+    an input field, a running score and a final result page.
+\end{description}
+Open them with \menu{File > Open\ldots}. They are a quick way to see how each
+feature is put together.
+
+% ==========================================================================
+\section{Keyboard shortcuts}
+\appname{} uses \key{Cmd} on macOS and \key{Ctrl} on Windows and Linux.
+
+\begin{tabularx}{\linewidth}{@{}Xl@{}}
+\toprule
+\textbf{Action} & \textbf{Shortcut} \\
+\midrule
+\rowcolor{tgxpanel}\multicolumn{2}{@{}l}{\textit{File}}\\
+New garden & \key{Cmd/Ctrl+N} \\
+Open & \key{Cmd/Ctrl+O} \\
+Open recent & \key{Shift+Cmd/Ctrl+O} \\
+Save / Save As & \key{Cmd/Ctrl+S} / \key{Shift+Cmd/Ctrl+S} \\
+Quit & \key{Cmd/Ctrl+Q} \\
+\rowcolor{tgxpanel}\multicolumn{2}{@{}l}{\textit{Edit}}\\
+Undo / Redo (last 100 steps) & \key{Cmd/Ctrl+Z} / \key{Shift+Cmd/Ctrl+Z} \\
+Cut / Copy / Paste & \key{Cmd/Ctrl+X} / \key{Cmd/Ctrl+C} / \key{Cmd/Ctrl+V} \\
+Duplicate element & \key{Cmd/Ctrl+D} \\
+Delete element & \key{Delete} or \key{Backspace} \\
+Move element (1 / 10 units) & \key{\textleftarrow\textuparrow\textrightarrow\textdownarrow} / with \key{Shift} \\
+Resize element & \key{Alt/Option} + arrows \\
+Next / previous element & \key{Tab} / \key{Shift+Tab} \\
+Edit text in place & \key{Enter} or double-click \\
+Deselect & \key{Esc} \\
+\rowcolor{tgxpanel}\multicolumn{2}{@{}l}{\textit{View}}\\
+Classic / Garden Map layout & \key{Cmd/Ctrl+1} / \key{Cmd/Ctrl+2} \\
+Play & \key{Cmd/Ctrl+R} \\
+Stop playing & \key{Esc} \\
+Settings & \key{Cmd/Ctrl+,} \\
+\rowcolor{tgxpanel}\multicolumn{2}{@{}l}{\textit{Garden}}\\
+New page / Duplicate page & \key{Shift+Cmd/Ctrl+N} / \key{Shift+Cmd/Ctrl+D} \\
+Add video or audio / Add clipart & \key{Shift+Cmd/Ctrl+M} / \key{Shift+Cmd/Ctrl+K} \\
+Previous / next page & \key{Cmd/Ctrl+\textleftarrow} / \key{Cmd/Ctrl+\textrightarrow} \\
+First / last page & \key{Cmd/Ctrl+Home} / \key{Cmd/Ctrl+End} \\
+\bottomrule
+\end{tabularx}
+
+% ==========================================================================
+\section{Limits}\label{sec:limits}
+\begin{tabularx}{\linewidth}{@{}Xr@{}}
+\toprule
+Pages per garden & 500 \\
+Elements per page & 200 \\
+Variables per garden & 200 \\
+Images per garden / size per image & 500 / 5\,MB \\
+Media files per garden / size per file & 64 / 512\,MB \\
+Packaged garden (with media) & 2\,GB \\
+Garden file without media & 50\,MB \\
+File format & see Appendix~\ref{app:format} \\
+Actions in one list & 50 \\
+Nested \ui{If} levels & 8 \\
+Expression length & 500 characters \\
+Text element length & 20{,}000 characters \\
+Undo history & 100 steps \\
+\bottomrule
+\end{tabularx}
+
+% ==========================================================================
+\section{Troubleshooting}
+\begin{description}[style=nextline,leftmargin=1.2em]
+  \item[``This garden file is invalid: \ldots''] The file is damaged, was edited by hand
+    or comes from an incompatible program. The message says where the problem is.
+    Your current garden is not affected.
+  \item[``Only PNG, JPEG, WebP and GIF images are supported.''] The file is not one
+    of those formats, whatever its name says. Export it as PNG or JPEG first.
+  \item[``Script error: Unknown variable `x'.''] An expression uses a variable that
+    does not exist. Add it under \ui{Garden > Variables}, or check the spelling.
+  \item[``Script error: Cannot turn \ldots{} into a number.''] \texttt{number()} was
+    given text that is not a number, often an empty field.
+  \item[``Another file operation is in progress.''] Wait for the open or save dialog
+    that is already open to finish.
+  \item[The app will not open on macOS / Windows] See the first-launch steps in
+    Section~2.1.
+  \item[The Linux AppImage does not start] Install FUSE (\texttt{libfuse2}) and
+    WebKitGTK~4.1, or run it with \texttt{--appimage-extract-and-run}.
+  \item[The Windows app shows a blank window] Install or repair the Microsoft Edge
+    WebView2 Runtime.
+\end{description}
+
+\subsection*{Where settings are kept}
+Settings, the window size, the recent-files list and crash-recovery copies are stored in your user
+application-data folder, under \texttt{com.threadgardenx.app}:
+\begin{itemize}
+  \item macOS: \texttt{\textasciitilde/Library/Application Support/com.threadgardenx.app}
+  \item Windows: \texttt{\%APPDATA\%\textbackslash com.threadgardenx.app}
+  \item Linux: \texttt{\textasciitilde/.local/share/com.threadgardenx.app}
+\end{itemize}
+Deleting this folder resets \appname{} to its first-launch state. Your gardens are
+not stored there and are not affected.
+
+\clearpage
+\appendix
+\input{appendix-file-format}
+
+\end{document}

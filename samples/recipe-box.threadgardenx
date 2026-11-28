@@ -1,0 +1,436 @@
+{
+  "schemaVersion": 2,
+  "id": "sample-recipe-box",
+  "name": "Recipe Box",
+  "createdAt": "2026-11-27T00:00:00Z",
+  "updatedAt": "2026-11-27T00:00:00Z",
+  "variables": {
+    "servings": "8"
+  },
+  "assets": {
+    "lemon": {
+      "mime": "image/png",
+      "bytesBase64": "iVBORw0KGgoAAAANSUhEUgAAAKAAAACACAYAAACMY2IbAAAFgUlEQVR42u2d6XbURhBGeZx5iPzOI+YpErKH7HvInrCvBoMNBoMBGwwGG6O41a2xjjKa0UjdXdWte8/5XgDfU803U2WfOAEAAAAAAAAAAAAAAAAAAAAA4Iu333mr4F8Bggo2NPwrQnTpkBFUiYeIoEY+JARR8RAREBAsxe6kGLN8SOhTpleTosxLlz2XFy7PXXZdnrk8ddlx2XZ54vLY5dFxEHDssh0cibDvskg8n/JtuTx0eeCyuZyUmuRDwi7CvT76IZscuHSVb1nxespX5r7LPRsmYOrSHTrp5okX48ltE2+OfMWGy10bBExFujdHP7BDF99Tz/OT20W84k4t6za0YI3SzRIvxpM7p2h4k8+JV6y53Ha5NWH6iYpXOPF8TL1IRWOmeD3lK7Nqg3hS4oV8cheJF/LJXSReTb7ipsuNCfIFF2/I1JMoGpsB5JshXpkVl+sTxAsiXhFx6kkUjXU/8pm8uWaDdLHEkygaWxGf3Dbx5sh3eNXm9ZX2zxRpsRJTT6JobIR9ctvEMzm4bINVff+vR9EYLN/+JRvsCj31RlQ06uJ1ka/Kq4uIqKNo7AgWjbXwT+4s8UxeXrDBur4fr+wLfo8rUTRW/Mu3d94G+UJPvV3B73EFikZTvHnyvThng3h18Q4Fv8eVKBqr8Z7cpnjPzx5n98yIRPQ29fYEv8cVKBqVeD7lM+KZPPvXhiUCiobXqbeMfE//GYGAFI34RaOLeFV2/s5YQoqGXNFYJJ8Rz2T7L5s85RvhwuhM8QSKRiVeF/me/GmTt3wjWxjtK17IJ7dNvMd/HCcPAWN/vLIt+D2uQNGoxPMp36PfbfKQL5PLNN9TT6JoVOJ1kW/rN5u85Uv0Mi2HorFIvIe/HidNASka6ovGIvkenLZJUz6KRhJFY5F8m7/YpCUgC6NBp17IJ7cp3v2fbdKSj4XRQQujPqeeD/nu/WSThoBcpg2aehJFoxJvnnwbPyYgIJdpcT9eCfnk1sUzufuDjW4BuUybK55E0ajE8yHfne9TEJCikWzRqMRrk0+/gBSN5ItGm3jr39nolo+F0aALoz6nXh/51r610SkgC6NRFkZjFI2meHX5bn+jVUAWRtV8j+tTvrp4Jre+1iwgl2mDLtNiFo1KvGXl0ysgl2lRpl6MJ7dNPJPVr7QKSNHIqmg05TPimdz8UrOAFI1sikabfCoFpGjILoyGenKb4t34wmblc40SsjAqtjDaVbxs5ZsKyMKo2MKo76nXJp9eAblMEykalXihn1yT66dsdArIZVqwyzTfU2+IfNc+0ywgl2lZFY1Z8ukVkKKRVdGYJd7VT210CkjRyKpotMl35RPNK1ksjIovjIaaekY81fKVArIwKr4w2hTPp3yXP05BQC7Tgl6mhZx6i+TTLyCXaVE/Xonx5FbiXfrIRv9pJpdpwS/T+og3CvlKASkayReNWfJd/DClX89B0Ui6aDTFS0q+UkAWRkUXRruIt4x8Fz5I8Ve0sTAqtjDqa+oZ8ZKUrxSQyzSx73F9ynf+/ZR/TS+XacEu03xNvWzlm0rIZVqQy7SQT64RLwv5SgEpGskUjbp8507m9MdqKBrqi0a28k0lZGE02sLokKmXpXxTCVkYFSkalXijlm8qIQujwRdG+0y9s++N5Q9Wc5kWZOoNlW80ApYScpkmUjQq8UYtXx2KhlzRGLV4dSga8YsG8jWgaMQrGiZn3kW+/8HC6PCFUeTzAAujfqceT24PuEzjyRWHy7TF4iFfBLhMY+qpgKLBxysqoGi0Fw3siAgLo4ingrEujI5idSo1cr5My3ZTOVe4TAM1pHiZxk8tYzQWDX4qIydm0eBfG7yg9q8GAQAAAAAAAAAAAAAAAAAAAAAAAAAAAABAzvwHmitTKAmurWkAAAAASUVORK5CYII="
+    },
+    "tart": {
+      "mime": "image/png",
+      "bytesBase64": "iVBORw0KGgoAAAANSUhEUgAAAKAAAACMCAYAAAD7oaJgAAABqUlEQVR42u3dsQ3CMBCG0YxIzWBsxQbsQQk1FYpzJ59970l/D8knV5AcBwAAAAAAAAAAAAAAAAAAAAAAAAAAAMU9H7fP2blqpMUVNVdfbOXmLglOkPSOToyi+9n7dT89MQovNbCrE2Lj8GYElx2kKgqHVzG4rCBVUiS8FaOLjFE1whNil/B2ji4qRlUlxNcxvCshqkt8IhSeEIU4EJ/A4kMUn/hEKD4Rik98IhSfCMUnPhHODlAscyMUn4lQfCJsFaAo6kXo9DOnoNPPKej0M6eg088pKEAToPhEKEAToAAFKEAToAAFKEAToPhEKEITnwAFKEAToAAFKEAToAAFKELzcywBCtAvoq3n/0IE6PRzClrv/wYL0OnnFDSP5xCh+EQoPo9nE6HnA4pQfB7TK0LxiVB8XtUgQvGJUHwiFKJ3xQlReCIUofiWidAb08VXJsTdYxy5HioSovA6h7hqjKPfVSWFQ6wc5NXvpIoFQ5wZZNRnV8FGIUYGmv2Z3PWmMc6cuytG0bF3kO6SKMXG+pG6agAAAAAAAAAAAAAAAAAAAAAAAAAA8McXzvXT27LGZvkAAAAASUVORK5CYII="
+    }
+  },
+  "pages": [
+    {
+      "id": "home",
+      "name": "Recipes",
+      "background": {},
+      "elements": [
+        {
+          "id": "title",
+          "type": "text",
+          "x": 32,
+          "y": 28,
+          "w": 576,
+          "h": 50,
+          "z": 1,
+          "visible": true,
+          "props": {
+            "text": "Recipe Box",
+            "align": "left",
+            "bold": true,
+            "style": {
+              "fontSize": 32
+            }
+          },
+          "events": {}
+        },
+        {
+          "id": "sub",
+          "type": "text",
+          "x": 32,
+          "y": 80,
+          "w": 576,
+          "h": 30,
+          "z": 1,
+          "visible": true,
+          "props": {
+            "text": "Pick a recipe to start baking.",
+            "align": "left",
+            "bold": false,
+            "style": {
+              "fontSize": 16,
+              "textColor": "muted"
+            }
+          },
+          "events": {}
+        },
+        {
+          "id": "pic",
+          "type": "image",
+          "x": 400,
+          "y": 130,
+          "w": 200,
+          "h": 160,
+          "z": 1,
+          "visible": true,
+          "props": {
+            "assetId": "lemon",
+            "alt": "A lemon",
+            "fit": "contain"
+          },
+          "events": {}
+        },
+        {
+          "id": "to-tart",
+          "type": "button",
+          "x": 32,
+          "y": 140,
+          "w": 220,
+          "h": 48,
+          "z": 1,
+          "visible": true,
+          "props": {
+            "label": "Lemon Tart →",
+            "variant": "primary",
+            "style": {
+              "fontSize": 16
+            }
+          },
+          "events": {
+            "onClick": [
+              {
+                "type": "goToPage",
+                "target": "tart",
+                "transition": "slideLeft"
+              }
+            ]
+          }
+        },
+        {
+          "id": "to-about",
+          "type": "button",
+          "x": 32,
+          "y": 200,
+          "w": 220,
+          "h": 48,
+          "z": 1,
+          "visible": true,
+          "props": {
+            "label": "About this garden",
+            "variant": "secondary",
+            "style": {
+              "fontSize": 16
+            }
+          },
+          "events": {
+            "onClick": [
+              {
+                "type": "goToPage",
+                "target": "about",
+                "transition": "fade"
+              }
+            ]
+          }
+        }
+      ],
+      "mapPos": {
+        "x": 40,
+        "y": 40
+      }
+    },
+    {
+      "id": "tart",
+      "name": "Lemon Tart",
+      "background": {
+        "color": "surface"
+      },
+      "elements": [
+        {
+          "id": "t-title",
+          "type": "text",
+          "x": 32,
+          "y": 24,
+          "w": 360,
+          "h": 48,
+          "z": 1,
+          "visible": true,
+          "props": {
+            "text": "Lemon Tart",
+            "align": "left",
+            "bold": true,
+            "style": {
+              "fontSize": 30
+            }
+          },
+          "events": {}
+        },
+        {
+          "id": "t-pic",
+          "type": "image",
+          "x": 420,
+          "y": 24,
+          "w": 180,
+          "h": 140,
+          "z": 1,
+          "visible": true,
+          "props": {
+            "assetId": "tart",
+            "alt": "A lemon tart",
+            "fit": "contain"
+          },
+          "events": {}
+        },
+        {
+          "id": "t-serves",
+          "type": "text",
+          "x": 32,
+          "y": 76,
+          "w": 360,
+          "h": 28,
+          "z": 1,
+          "visible": true,
+          "props": {
+            "text": "Serves {{servings}}",
+            "align": "left",
+            "bold": false,
+            "style": {
+              "fontSize": 16,
+              "textColor": "muted"
+            }
+          },
+          "events": {}
+        },
+        {
+          "id": "t-field",
+          "type": "field",
+          "x": 32,
+          "y": 112,
+          "w": 140,
+          "h": 44,
+          "z": 1,
+          "visible": true,
+          "props": {
+            "placeholder": "Servings",
+            "value": "",
+            "multiline": false,
+            "variable": "servings",
+            "style": {
+              "fontSize": 16
+            }
+          },
+          "events": {}
+        },
+        {
+          "id": "t-ingredients",
+          "type": "text",
+          "x": 32,
+          "y": 172,
+          "w": 280,
+          "h": 170,
+          "z": 1,
+          "visible": true,
+          "props": {
+            "text": "Ingredients\n• 1 sweet pastry case\n• 4 lemons (zest + juice)\n• 4 eggs\n• 150 g sugar\n• 150 ml double cream",
+            "align": "left",
+            "bold": false,
+            "style": {
+              "fontSize": 15
+            }
+          },
+          "events": {}
+        },
+        {
+          "id": "t-method-btn",
+          "type": "button",
+          "x": 330,
+          "y": 180,
+          "w": 160,
+          "h": 44,
+          "z": 1,
+          "visible": true,
+          "props": {
+            "label": "Show method",
+            "variant": "secondary",
+            "style": {
+              "fontSize": 16
+            }
+          },
+          "events": {
+            "onClick": [
+              {
+                "type": "showHide",
+                "elementId": "t-method",
+                "mode": "toggle"
+              }
+            ]
+          }
+        },
+        {
+          "id": "t-method",
+          "type": "text",
+          "x": 330,
+          "y": 232,
+          "w": 280,
+          "h": 130,
+          "z": 1,
+          "visible": false,
+          "props": {
+            "text": "1. Whisk eggs and sugar.\n2. Stir in zest, juice, cream.\n3. Pour into the case.\n4. Bake 30 min at 150 °C.",
+            "align": "left",
+            "bold": false,
+            "style": {
+              "fontSize": 14,
+              "fill": "panel"
+            }
+          },
+          "events": {}
+        },
+        {
+          "id": "t-back",
+          "type": "button",
+          "x": 32,
+          "y": 360,
+          "w": 120,
+          "h": 44,
+          "z": 1,
+          "visible": true,
+          "props": {
+            "label": "← Back",
+            "variant": "plain",
+            "style": {
+              "fontSize": 16
+            }
+          },
+          "events": {
+            "onClick": [
+              {
+                "type": "goToPage",
+                "target": "back",
+                "transition": "slideRight"
+              }
+            ]
+          }
+        }
+      ],
+      "mapPos": {
+        "x": 300,
+        "y": 40
+      }
+    },
+    {
+      "id": "about",
+      "name": "About",
+      "background": {},
+      "elements": [
+        {
+          "id": "a-title",
+          "type": "text",
+          "x": 32,
+          "y": 32,
+          "w": 576,
+          "h": 44,
+          "z": 1,
+          "visible": true,
+          "props": {
+            "text": "About",
+            "align": "left",
+            "bold": true,
+            "style": {
+              "fontSize": 28
+            }
+          },
+          "events": {}
+        },
+        {
+          "id": "a-body",
+          "type": "text",
+          "x": 32,
+          "y": 90,
+          "w": 576,
+          "h": 120,
+          "z": 1,
+          "visible": true,
+          "props": {
+            "text": "This sample shows images, a field bound to a variable ({{servings}} servings), show/hide, and page links. Open the Garden Map (View > Layout) to see how the pages connect.",
+            "align": "left",
+            "bold": false,
+            "style": {
+              "fontSize": 16
+            }
+          },
+          "events": {}
+        },
+        {
+          "id": "a-link",
+          "type": "hotspot",
+          "x": 32,
+          "y": 230,
+          "w": 260,
+          "h": 40,
+          "z": 1,
+          "visible": true,
+          "props": {
+            "label": "Learn about lemon tarts on Wikipedia",
+            "showOutline": true
+          },
+          "events": {
+            "onClick": [
+              {
+                "type": "openUrl",
+                "url": "https://en.wikipedia.org/wiki/Lemon_tart"
+              }
+            ]
+          }
+        },
+        {
+          "id": "a-link-label",
+          "type": "text",
+          "x": 40,
+          "y": 236,
+          "w": 250,
+          "h": 30,
+          "z": 1,
+          "visible": true,
+          "props": {
+            "text": "Lemon tart on Wikipedia ↗",
+            "align": "left",
+            "bold": false,
+            "style": {
+              "fontSize": 15,
+              "textColor": "accent"
+            }
+          },
+          "events": {}
+        },
+        {
+          "id": "a-home",
+          "type": "button",
+          "x": 32,
+          "y": 350,
+          "w": 120,
+          "h": 44,
+          "z": 1,
+          "visible": true,
+          "props": {
+            "label": "← Home",
+            "variant": "secondary",
+            "style": {
+              "fontSize": 16
+            }
+          },
+          "events": {
+            "onClick": [
+              {
+                "type": "goToPage",
+                "target": "home",
+                "transition": "slideRight"
+              }
+            ]
+          }
+        }
+      ],
+      "mapPos": {
+        "x": 40,
+        "y": 230
+      }
+    }
+  ]
+}
