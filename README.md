@@ -73,7 +73,7 @@ ThreadGardenX is distributed in the hope that it will be useful, but WITHOUT
 ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
 FOR A PARTICULAR PURPOSE. See the GNU Affero General Public License for details.
 
-Copyright © 2026 swijeyes and the ThreadGardenX contributors.
+Copyright © 2026 Sanjeeva Wijeyesakere.
 
 The app bundles open-source components under their own (AGPL-compatible)
 licenses; see [`THIRD_PARTY_LICENSES.md`](THIRD_PARTY_LICENSES.md). The app
