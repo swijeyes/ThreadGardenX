@@ -1,0 +1,72 @@
+/*
+ * Theme tokens (PLAN.md section 3). Applied via data-theme on <html>.
+ * Components must use these variables only — no hard-coded colors.
+ */
+:root,
+:root[data-theme='light'],
+[data-theme-preview='light'] {
+  --bg: #f4f1ea;
+  --panel: #fbf9f4;
+  --surface: #ffffff;
+  --border: #cfc8b8;
+  --text: #1f1d1a;
+  --muted: #5e584d;
+  --accent: #2f5bea;
+  --accent-text: #ffffff;
+  --select: #2f5bea;
+  --link: #2f5bea;
+  --danger: #b42318;
+  --shadow: rgba(31, 29, 26, 0.16);
+  color-scheme: light;
+}
+
+:root[data-theme='dracula'],
+[data-theme-preview='dracula'] {
+  --bg: #282a36;
+  --panel: #21222c;
+  --surface: #343746;
+  --border: #4d5070;
+  --text: #f8f8f2;
+  --muted: #b6b9cc;
+  --accent: #bd93f9;
+  --accent-text: #282a36;
+  --select: #ff79c6;
+  --link: #50fa7b;
+  --danger: #ff8f8f;
+  --shadow: rgba(0, 0, 0, 0.4);
+  color-scheme: dark;
+}
+
+:root[data-theme='midnight'],
+[data-theme-preview='midnight'] {
+  --bg: #1b1c26;
+  --panel: #14151d;
+  --surface: #262836;
+  --border: #42455c;
+  --text: #f1f1ec;
+  --muted: #a9adc4;
+  --accent: #ff79c6;
+  --accent-text: #1b1c26;
+  --select: #8be9fd;
+  --link: #8be9fd;
+  --danger: #ff6e6e;
+  --shadow: rgba(0, 0, 0, 0.5);
+  color-scheme: dark;
+}
+
+:root[data-theme='dusk'],
+[data-theme-preview='dusk'] {
+  --bg: #2d2a3e;
+  --panel: #25223a;
+  --surface: #3a3654;
+  --border: #5a5682;
+  --text: #f4f0ff;
+  --muted: #bdb6e0;
+  --accent: #50fa7b;
+  --accent-text: #25223a;
+  --select: #ffb86c;
+  --link: #ffb86c;
+  --danger: #ff8080;
+  --shadow: rgba(0, 0, 0, 0.45);
+  color-scheme: dark;
+}

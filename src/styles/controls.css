@@ -1,0 +1,245 @@
+/*
+ * App chrome controls: three button styles x three sizes, chosen in Settings.
+ *   <html data-buttons="native|gel|glass" data-size="compact|roomy|touch">
+ * Colors come from theme tokens (themes.css) and generated per-theme button
+ * tokens (button-tokens.css). Elements placed on pages (.el-button etc.) are
+ * page content and are not affected.
+ */
+
+:root {
+  --control-h: 28px;
+  --control-font: 13px;
+  --control-pad: 10px;
+}
+:root[data-size='roomy'] {
+  --control-h: 34px;
+  --control-font: 14px;
+  --control-pad: 12px;
+}
+:root[data-size='touch'] {
+  --control-h: 44px;
+  --control-font: 14px;
+  --control-pad: 14px;
+}
+
+/* ---- shared ---------------------------------------------------------- */
+
+.btn,
+.icon-btn,
+.segmented button,
+.tool {
+  min-height: var(--control-h);
+  min-width: var(--control-h);
+  padding: 0 var(--control-pad);
+  font-size: var(--control-font);
+  color: var(--text);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  white-space: nowrap;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.tool {
+  justify-content: flex-start;
+}
+.btn:disabled,
+.icon-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.btn.danger {
+  color: var(--btn-danger);
+}
+.btn.wide {
+  width: 100%;
+  justify-content: flex-start;
+}
+.btn:focus-visible,
+.tool:focus-visible,
+.segmented button:focus-visible,
+.icon-btn:focus-visible {
+  outline: 2px solid var(--select);
+  outline-offset: 2px;
+}
+
+/* Icon buttons are borderless toolbar items in every style. */
+.icon-btn {
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+}
+.icon-btn:hover:not(:disabled) {
+  background: var(--btn-hover);
+}
+.icon-btn.danger {
+  color: var(--btn-danger);
+}
+
+.segmented {
+  display: inline-flex;
+  padding: 2px;
+  gap: 2px;
+}
+.segmented button {
+  min-height: calc(var(--control-h) - 4px);
+  border: 0;
+  background: transparent;
+}
+
+/* ---- A. Native (default) --------------------------------------------- */
+
+.btn,
+.tool {
+  border-radius: 6px;
+  border: 1px solid var(--btn-edge);
+  background: linear-gradient(var(--face-top), var(--face-bot));
+  box-shadow: 0 1px 1px var(--btn-lift), inset 0 1px 0 var(--btn-hi);
+}
+.btn:active:not(:disabled),
+.tool:active {
+  background: linear-gradient(var(--face-bot), var(--face-bot));
+  box-shadow: inset 0 1px 2px var(--btn-lift);
+}
+.btn.primary {
+  background: linear-gradient(var(--acc-top), var(--acc-bot));
+  border-color: var(--acc-edge);
+  color: var(--accent-text);
+  font-weight: 600;
+  box-shadow: 0 1px 1px var(--btn-lift), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+.btn.primary:active:not(:disabled) {
+  background: linear-gradient(var(--acc-bot), var(--acc-bot));
+}
+.segmented {
+  background: var(--btn-track);
+  border-radius: 7px;
+}
+.segmented button {
+  border-radius: 5px;
+}
+.segmented button[aria-pressed='true'] {
+  background: linear-gradient(var(--face-top), var(--face-bot));
+  box-shadow: 0 1px 2px var(--btn-lift), 0 0 0 1px var(--btn-edge);
+  font-weight: 600;
+}
+
+/* ---- B. Glossy gel --------------------------------------------------- */
+
+:root[data-buttons='gel'] .btn,
+:root[data-buttons='gel'] .tool {
+  border-radius: 999px;
+  border-color: var(--gel-edge);
+  background: linear-gradient(var(--gel1) 0%, var(--gel2) 48%, var(--gel3) 52%, var(--gel4) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 1px 2px rgba(0, 0, 0, 0.25);
+}
+:root[data-buttons='gel'] .tool {
+  border-radius: calc(var(--control-h) / 2.4);
+}
+:root[data-buttons='gel'] .btn:active:not(:disabled),
+:root[data-buttons='gel'] .tool:active {
+  background: linear-gradient(var(--gel3) 0%, var(--gel2) 48%, var(--gel1) 100%);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+:root[data-buttons='gel'] .btn.primary,
+:root[data-buttons='gel'] .segmented button[aria-pressed='true'] {
+  background: linear-gradient(var(--acc-gel1) 0%, var(--acc-gel2) 48%, var(--acc-gel3) 52%, var(--acc-gel4) 100%);
+  border: 1px solid var(--acc-edge);
+  color: var(--accent-text);
+  font-weight: 600;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+/* The default button of a dialog gently glows, as classic Mac dialogs did. */
+:root[data-buttons='gel'] .modal-footer .btn.primary {
+  animation: tgx-gel-pulse 1.6s ease-in-out infinite alternate;
+}
+@keyframes tgx-gel-pulse {
+  from {
+    filter: brightness(1);
+  }
+  to {
+    filter: brightness(1.1) saturate(1.15);
+  }
+}
+:root[data-buttons='gel'] .segmented {
+  background: transparent;
+  padding: 0;
+  gap: 0;
+}
+:root[data-buttons='gel'] .segmented button {
+  min-height: var(--control-h);
+  border: 1px solid var(--gel-edge);
+  background: linear-gradient(var(--gel1) 0%, var(--gel2) 48%, var(--gel3) 52%, var(--gel4) 100%);
+  border-radius: 0;
+}
+:root[data-buttons='gel'] .segmented button + button {
+  border-left: 0;
+}
+:root[data-buttons='gel'] .segmented button:first-child {
+  border-radius: 999px 0 0 999px;
+}
+:root[data-buttons='gel'] .segmented button:last-child {
+  border-radius: 0 999px 999px 0;
+}
+
+/* ---- C. Frosted glass ------------------------------------------------ */
+
+:root[data-buttons='glass'] .topbar,
+:root[data-buttons='glass'] .run-bar {
+  background:
+    radial-gradient(60% 160% at 88% 10%, var(--glow-a), transparent 70%),
+    radial-gradient(40% 140% at 30% 90%, var(--glow-b), transparent 70%),
+    var(--panel);
+}
+:root[data-buttons='glass'] .palette,
+:root[data-buttons='glass'] .inspector,
+:root[data-buttons='glass'] .card-strip,
+:root[data-buttons='glass'] .card-list,
+:root[data-buttons='glass'] .modal {
+  background: linear-gradient(160deg, var(--glow-a), transparent 55%), var(--panel);
+}
+:root[data-buttons='glass'] .btn,
+:root[data-buttons='glass'] .tool,
+:root[data-buttons='glass'] .segmented {
+  border-radius: 999px;
+  border: 1px solid var(--glass-edge);
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(14px) saturate(1.6);
+  backdrop-filter: blur(14px) saturate(1.6);
+  box-shadow: inset 0 1px 0 var(--btn-hi), 0 2px 10px var(--btn-lift);
+}
+:root[data-buttons='glass'] .tool {
+  border-radius: calc(var(--control-h) / 2.4);
+}
+:root[data-buttons='glass'] .btn:hover:not(:disabled),
+:root[data-buttons='glass'] .tool:hover {
+  background: var(--btn-hover);
+}
+:root[data-buttons='glass'] .btn:active:not(:disabled),
+:root[data-buttons='glass'] .tool:active {
+  background: var(--btn-track);
+  box-shadow: inset 0 1px 3px var(--btn-lift);
+}
+:root[data-buttons='glass'] .btn.primary {
+  background: var(--acc-glass);
+  border-color: var(--glass-edge);
+  color: var(--accent-text);
+  font-weight: 600;
+}
+:root[data-buttons='glass'] .segmented button {
+  border-radius: 999px;
+}
+:root[data-buttons='glass'] .segmented button[aria-pressed='true'] {
+  background: var(--surface);
+  box-shadow: 0 1px 4px var(--btn-lift);
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-buttons='gel'] .modal-footer .btn.primary {
+    animation: none;
+  }
+}
