@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-doc-set-state"
+description = "Enables the doc_set_state command without any pre-configured scope."
+commands.allow = ["doc_set_state"]
+
+[[permission]]
+identifier = "deny-doc-set-state"
+description = "Denies the doc_set_state command without any pre-configured scope."
+commands.deny = ["doc_set_state"]

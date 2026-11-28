@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-stack-save-as"
+description = "Enables the stack_save_as command without any pre-configured scope."
+commands.allow = ["stack_save_as"]
+
+[[permission]]
+identifier = "deny-stack-save-as"
+description = "Denies the stack_save_as command without any pre-configured scope."
+commands.deny = ["stack_save_as"]

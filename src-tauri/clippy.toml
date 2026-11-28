@@ -1,0 +1,2 @@
+# Keep clippy strict; warnings are denied in CI via `-D warnings`.
+avoid-breaking-exported-api = false

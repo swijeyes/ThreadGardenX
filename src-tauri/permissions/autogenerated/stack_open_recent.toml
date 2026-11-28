@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-stack-open-recent"
+description = "Enables the stack_open_recent command without any pre-configured scope."
+commands.allow = ["stack_open_recent"]
+
+[[permission]]
+identifier = "deny-stack-open-recent"
+description = "Denies the stack_open_recent command without any pre-configured scope."
+commands.deny = ["stack_open_recent"]
