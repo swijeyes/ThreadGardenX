@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128"><title>Music notes</title><g stroke="#000000" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+<path d="M44 92V28l58-14v64" fill="none" stroke-width="7"/>
+<path d="M44 28l58-14v14l-58 14z" fill="#000000"/>
+<ellipse cx="32" cy="94" rx="15" ry="11" fill="#C21FC2" transform="rotate(-20 32 94)"/>
+<ellipse cx="90" cy="80" rx="15" ry="11" fill="#C21FC2" transform="rotate(-20 90 80)"/>
+<ellipse cx="28" cy="90" rx="5" ry="3" fill="#fff" stroke="none" transform="rotate(-35 28 90)"/><ellipse cx="86" cy="76" rx="5" ry="3" fill="#fff" stroke="none" transform="rotate(-35 86 76)"/></g></svg>

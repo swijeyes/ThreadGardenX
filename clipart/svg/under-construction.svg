@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128"><title>Under construction</title><g stroke="#000000" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+<path d="M24 76v42M104 76v42" stroke-width="6"/>
+<rect x="6" y="42" width="116" height="36" rx="3" fill="#FFE81A"/>
+<clipPath id="uc"><rect x="6" y="42" width="116" height="36" rx="3"/></clipPath>
+<g clip-path="url(#uc)" stroke="none" fill="#000000"><path d="M0 42h12l-24 36h-12zM28 42h12L16 78H4zM56 42h12L44 78H32zM84 42h12L72 78H60zM112 42h12l-24 36H88zM140 42h12l-24 36h-12z"/></g>
+<rect x="6" y="42" width="116" height="36" rx="3" fill="none"/>
+<path d="M64 8L96 40H32z" fill="#FF8C00"/>
+<text x="64" y="35" text-anchor="middle" font-family="Arial Black, Impact, sans-serif" font-weight="900" font-size="20" fill="#000000" stroke="none">!</text></g></svg>

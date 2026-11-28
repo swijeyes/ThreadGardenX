@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128"><title>Telephone</title><g stroke="#000000" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+<path d="M28 60h72l12 50H16z" fill="#E8121B"/>
+<circle cx="64" cy="84" r="18" fill="#FFFFFF"/>
+<circle cx="64" cy="84" r="6" fill="#B4B4B4" stroke-width="3"/>
+<path d="M64 70v0M75 75v0M78 87v0M71 97v0M57 97v0M50 87v0M53 75v0" stroke-width="5"/>
+<path d="M14 40c0-14 20-20 50-20s50 6 50 20v8c0 4-3 6-7 6H92c-4 0-6-3-6-6v-6c-6-2-14-3-22-3s-16 1-22 3v6c0 3-2 6-6 6H21c-4 0-7-2-7-6z" fill="#E8121B"/>
+<ellipse cx="30" cy="30" rx="8" ry="3" fill="#fff" stroke="none" transform="rotate(-10 30 30)"/></g></svg>

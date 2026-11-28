@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "stk-full",
+  "name": "Every Feature",
+  "createdAt": "2026-11-27T00:00:00Z",
+  "updatedAt": "2026-11-27T01:00:00Z",
+  "variables": {
+    "count": 0,
+    "name": "Ada",
+    "done": false
+  },
+  "assets": {
+    "img1": {
+      "mime": "image/png",
+      "bytesBase64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg=="
+    }
+  },
+  "cards": []
+}

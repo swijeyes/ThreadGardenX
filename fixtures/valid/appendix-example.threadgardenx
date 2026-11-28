@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 2,
+  "id": "hello-garden",
+  "name": "Hello Garden",
+  "createdAt": "2026-11-28T09:00:00Z",
+  "updatedAt": "2026-11-28T09:00:00Z",
+  "pages": [
+    {
+      "id": "home",
+      "name": "Home",
+      "background": {},
+      "elements": [
+        {
+          "id": "go",
+          "type": "button",
+          "x": 40, "y": 40, "w": 140, "h": 44, "z": 1,
+          "visible": true,
+          "props": { "label": "Next", "variant": "primary", "style": { "fontSize": 16 } },
+          "events": {
+            "onClick": [
+              { "type": "setValue", "targetKind": "variable", "target": "visits", "expr": "visits + 1" },
+              { "type": "goToPage", "target": "end", "transition": "fade" }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "name": "The End",
+      "background": { "color": "panel" },
+      "elements": [
+        {
+          "id": "msg",
+          "type": "text",
+          "x": 40, "y": 40, "w": 400, "h": 40, "z": 1,
+          "visible": true,
+          "props": { "text": "Visits: {{visits}}", "align": "left", "bold": true,
+                     "style": { "fontSize": 24, "textColor": "#2E5B3A" } },
+          "events": {}
+        }
+      ]
+    }
+  ],
+  "variables": { "visits": 0 },
+  "assets": {}
+}

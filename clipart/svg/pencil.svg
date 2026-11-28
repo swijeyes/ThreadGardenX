@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128"><title>Pencil</title><g stroke="#000000" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+<g transform="rotate(-45 64 64)">
+<rect x="14" y="50" width="16" height="28" rx="4" fill="#FF7FD0"/>
+<rect x="28" y="50" width="12" height="28" fill="#B4B4B4"/>
+<rect x="40" y="50" width="58" height="28" fill="#FFE81A"/>
+<path d="M40 59h58M40 69h58" stroke-width="2"/>
+<path d="M98 50l24 14-24 14z" fill="#FFCC99"/>
+<path d="M114 59l8 5-8 5z" fill="#000000"/>
+</g></g></svg>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128"><title>Alarm clock</title><g stroke="#000000" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+<path d="M28 108l-8 12M100 108l8 12" stroke-width="6"/>
+<circle cx="30" cy="26" r="14" fill="#B4B4B4"/>
+<circle cx="98" cy="26" r="14" fill="#B4B4B4"/>
+<circle cx="64" cy="70" r="46" fill="#E8121B"/>
+<circle cx="64" cy="70" r="36" fill="#FFFFFF"/>
+<path d="M64 42v4M64 94v4M36 70h4M88 70h4" stroke-width="3"/>
+<path d="M64 70V50M64 70l14 10" stroke-width="5"/>
+<circle cx="64" cy="70" r="3" fill="#000000"/>
+<ellipse cx="40" cy="40" rx="8" ry="4" fill="#fff" stroke="none" transform="rotate(-35 40 40)"/></g></svg>

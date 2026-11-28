@@ -1,0 +1,224 @@
+{
+  "schemaVersion": 1,
+  "id": "stk-full",
+  "name": "Every Feature",
+  "createdAt": "2026-11-27T00:00:00Z",
+  "updatedAt": "2026-11-27T01:00:00Z",
+  "variables": {
+    "count": 0,
+    "name": "Ada",
+    "done": false
+  },
+  "assets": {
+    "img1": {
+      "mime": "image/png",
+      "bytesBase64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg=="
+    }
+  },
+  "cards": [
+    {
+      "id": "c1",
+      "name": "Home",
+      "background": {
+        "color": "surface"
+      },
+      "mapPos": {
+        "x": 10,
+        "y": 20
+      },
+      "onOpen": [
+        {
+          "type": "setValue",
+          "targetKind": "variable",
+          "target": "count",
+          "expr": "count + 1"
+        }
+      ],
+      "elements": [
+        {
+          "id": "t1",
+          "type": "text",
+          "x": 1000000000000.0,
+          "y": 20,
+          "w": 200,
+          "h": 40,
+          "z": 0,
+          "visible": true,
+          "props": {
+            "text": "Hello {{name}} — ünïcødé ✓",
+            "align": "center",
+            "bold": true,
+            "style": {
+              "fontSize": 24,
+              "textColor": "#112233",
+              "fill": "panel"
+            }
+          },
+          "events": {}
+        },
+        {
+          "id": "b1",
+          "type": "button",
+          "x": 20,
+          "y": 20,
+          "w": 200,
+          "h": 40,
+          "z": 2,
+          "visible": true,
+          "props": {
+            "label": "Next",
+            "variant": "primary",
+            "style": {
+              "fontSize": 16
+            }
+          },
+          "events": {
+            "onClick": [
+              {
+                "type": "goToCard",
+                "target": "c2",
+                "transition": "slideLeft"
+              }
+            ]
+          }
+        },
+        {
+          "id": "i1",
+          "type": "image",
+          "x": 20,
+          "y": 20,
+          "w": 200,
+          "h": 40,
+          "z": 1,
+          "visible": true,
+          "props": {
+            "assetId": "img1",
+            "alt": "A dot",
+            "fit": "contain"
+          },
+          "events": {}
+        },
+        {
+          "id": "f1",
+          "type": "field",
+          "x": 20,
+          "y": 20,
+          "w": 200,
+          "h": 40,
+          "z": 0,
+          "visible": true,
+          "props": {
+            "placeholder": "Your name",
+            "value": "",
+            "multiline": false,
+            "variable": "name",
+            "style": {
+              "fontSize": 16
+            }
+          },
+          "events": {
+            "onChange": [
+              {
+                "type": "runIf",
+                "expr": "length(name) > 3",
+                "then": [
+                  {
+                    "type": "showHide",
+                    "elementId": "t1",
+                    "mode": "show"
+                  }
+                ],
+                "else": [
+                  {
+                    "type": "showHide",
+                    "elementId": "t1",
+                    "mode": "hide"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "l1",
+          "type": "list",
+          "x": 20,
+          "y": 20,
+          "w": 200,
+          "h": 40,
+          "z": 0,
+          "visible": true,
+          "props": {
+            "items": [
+              "One",
+              "Two",
+              "Three"
+            ],
+            "variable": "choice",
+            "style": {
+              "fontSize": 16
+            }
+          },
+          "events": {}
+        },
+        {
+          "id": "h1",
+          "type": "hotspot",
+          "x": 20,
+          "y": 20,
+          "w": 200,
+          "h": 40,
+          "z": 0,
+          "visible": false,
+          "props": {
+            "label": "Docs",
+            "showOutline": true
+          },
+          "events": {
+            "onClick": [
+              {
+                "type": "openUrl",
+                "url": "https://example.com/docs?q=1"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "name": "Second",
+      "background": {
+        "assetId": "img1"
+      },
+      "elements": [
+        {
+          "id": "b2",
+          "type": "button",
+          "x": 20,
+          "y": 20,
+          "w": 200,
+          "h": 40,
+          "z": 0,
+          "visible": true,
+          "props": {
+            "label": "Back",
+            "variant": "secondary",
+            "style": {
+              "fontSize": 16
+            }
+          },
+          "events": {
+            "onClick": [
+              {
+                "type": "goToCard",
+                "target": "back",
+                "transition": "fade"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

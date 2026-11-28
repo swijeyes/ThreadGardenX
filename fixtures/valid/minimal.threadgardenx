@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "stk-min",
+  "name": "Minimal",
+  "createdAt": "2026-11-27T00:00:00Z",
+  "updatedAt": "2026-11-27T00:00:00Z",
+  "cards": [
+    {
+      "id": "c1",
+      "name": "Card 1",
+      "background": {},
+      "elements": []
+    }
+  ],
+  "variables": {},
+  "assets": {}
+}

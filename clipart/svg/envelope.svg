@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128"><title>Envelope</title><g stroke="#000000" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+<path d="M6 46h14M2 62h18M8 78h12" stroke-width="4"/>
+<rect x="26" y="30" width="96" height="66" rx="3" fill="#FFFFFF"/>
+<path d="M26 34l48 34 48-34" fill="none"/>
+<path d="M26 96l34-28M122 96L88 68" fill="none" stroke-width="3"/>
+<rect x="98" y="38" width="16" height="18" fill="#E8121B" stroke-width="3"/></g></svg>

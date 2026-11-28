@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128"><title>Arrow</title><g stroke="#000000" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+<path d="M16 58h62V32l46 38-46 38V82H16z" fill="#0B6E12"/>
+<path d="M8 50h62V24l46 38-46 38V74H8z" fill="#16A820"/>
+<ellipse cx="28" cy="56" rx="10" ry="3" fill="#fff" stroke="none" transform="rotate(0 28 56)"/></g></svg>

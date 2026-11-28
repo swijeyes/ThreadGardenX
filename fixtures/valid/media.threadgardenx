@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "id": "stk-min",
+  "name": "Minimal",
+  "createdAt": "2026-11-27T00:00:00Z",
+  "updatedAt": "2026-11-27T00:00:00Z",
+  "cards": [
+    {
+      "id": "c1",
+      "name": "Card 1",
+      "background": {},
+      "elements": [
+        {
+          "id": "v1",
+          "type": "video",
+          "x": 20,
+          "y": 20,
+          "w": 320,
+          "h": 180,
+          "z": 0,
+          "visible": true,
+          "props": {
+            "mediaId": "med-vid",
+            "controls": true,
+            "loop": false,
+            "autoplay": true,
+            "muted": true
+          },
+          "events": {}
+        },
+        {
+          "id": "a1",
+          "type": "audio",
+          "x": 20,
+          "y": 20,
+          "w": 200,
+          "h": 40,
+          "z": 0,
+          "visible": true,
+          "props": {
+            "mediaId": "med-snd",
+            "controls": false,
+            "loop": false,
+            "autoplay": false,
+            "muted": false
+          },
+          "events": {}
+        },
+        {
+          "id": "a2",
+          "type": "audio",
+          "x": 20,
+          "y": 20,
+          "w": 200,
+          "h": 40,
+          "z": 0,
+          "visible": true,
+          "props": {
+            "controls": true,
+            "loop": true,
+            "autoplay": false,
+            "muted": false
+          },
+          "events": {}
+        },
+        {
+          "id": "b1",
+          "type": "button",
+          "x": 20,
+          "y": 20,
+          "w": 200,
+          "h": 40,
+          "z": 0,
+          "visible": true,
+          "props": {
+            "label": "Play",
+            "variant": "primary",
+            "style": {
+              "fontSize": 16
+            }
+          },
+          "events": {
+            "onClick": [
+              {
+                "type": "media",
+                "elementId": "a1",
+                "mode": "toggle"
+              },
+              {
+                "type": "media",
+                "elementId": "v1",
+                "mode": "stop"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "variables": {},
+  "assets": {},
+  "media": {
+    "med-vid": {
+      "mime": "video/mp4",
+      "kind": "video",
+      "name": "Clip.mp4",
+      "size": 123456
+    },
+    "med-snd": {
+      "mime": "audio/mpeg",
+      "kind": "audio",
+      "name": "Ding.mp3",
+      "size": 4567
+    }
+  }
+}
