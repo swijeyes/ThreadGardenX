@@ -20,7 +20,9 @@ permissions:
 
 concurrency:
   group: linux-release-${{ github.event.inputs.tag || github.event.release.tag_name }}
-  cancel-in-progress: true
+  # Queue a second run for the same tag instead of killing the one in progress
+  # (a cancelled build just shows "The operation was canceled.").
+  cancel-in-progress: false
 
 env:
   # Passed through env (never inlined into scripts) so a tag name can't inject shell.
